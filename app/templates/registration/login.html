@@ -1,5 +1,5 @@
 {% load static i18n %}<!DOCTYPE html>
-{# Login page in the shared yfserver design (static/yfserver/, source: yfserver-infra/design). #}
+{# Login page in the shared yfserver design v2 (static/yfserver/, source: yfserver-infra/design). #}
 <html lang="{{ LANGUAGE_CODE|default:'de' }}">
 <head>
     <meta charset="UTF-8">
@@ -8,30 +8,22 @@
     <link rel="icon" href="{% static 'app/icons/cloud-solid.png' %}">
     <link rel="apple-touch-icon" href="{% static 'app/icons/pwa-icon-180.png' %}">
     <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}?v=1">
-    <script src="{% static 'yfserver/yfserver.js' %}?v=1"></script>
+    <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}?v=2">
+    <script src="{% static 'yfserver/yfserver.js' %}?v=2"></script>
     <style>
-        :root { --yf-accent: var(--yf-mytools); --yf-on-accent: #fff; }
-        .auth { min-height: calc(100dvh - 57px - 64px); display: grid; place-items: center; padding: 40px 0; }
-        .auth .yf-card { width: min(440px, 100%); }
-        .app { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-        .app img { width: 40px; height: 40px; border-radius: 10px; }
-        .auth .yf-field > span { color: var(--yf-muted); font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; }
-        .auth-captcha { margin-top: 16px; overflow: hidden; }
-        @media (max-width: 420px) { .auth-captcha > * { transform: scale(.86); transform-origin: 0 0; } }
-        .lang select { font: 500 13px var(--yf-font); color: var(--yf-muted); background: none; border: 0; cursor: pointer; }
-        .links { margin: 18px 0 0; display: grid; gap: 6px; font-size: 14px; color: var(--yf-muted); }
-        .links a { color: var(--yf-text); }
-        .yf-foot { margin-top: 0; }
+        :root { --yf-glow: color-mix(in srgb, var(--yf-mytools) 38%, transparent); }
+        .auth-captcha { margin-top: 14px; display: flex; justify-content: center; overflow: hidden; }
+        @media (max-width: 420px) { .auth-captcha > * { transform: scale(.86); transform-origin: 50% 0; } }
+        .lang select { appearance: none; border: 0; background: none; color: var(--yf-muted); font: 500 13px var(--yf-font); cursor: pointer; padding: 6px 4px; }
+        .lang select:hover { color: var(--yf-text); }
     </style>
     {% if google_analytics_enabled and google_analytics_id %}
         {% include "app/includes/google_analytics.html" %}
     {% endif %}
 </head>
-<body class="yf-page">
-<div class="yf-wrap">
-    <nav class="yf-bar">
-        <span class="yf-wordmark is-small">yfserver<span class="dot">.</span><span class="tld">de</span></span>
+<body class="yf-page yf-auth">
+    <header class="yf-top yf-rise" style="--i:0">
+        <a class="yf-mark" href="https://my.yfserver.de">yfserver<span>.</span></a>
         <span class="yf-spacer"></span>
         <form class="lang" action="{% url 'set_language' %}" method="post">
             {% csrf_token %}
@@ -45,77 +37,71 @@
                 {% endfor %}
             </select>
         </form>
-        <a class="yf-link" href="https://my.yfserver.de">{% translate 'Alle Apps' %}</a>
-    </nav>
+        <button class="yf-icon-btn" type="button" data-yf-theme></button>
+    </header>
 
-    <main class="auth">
-        <section class="yf-card" aria-labelledby="login-title">
-            <div class="app"><img src="{% static 'app/icons/pwa-icon-192.png' %}" alt=""><span class="yf-label">MyTools</span></div>
-            <h1 id="login-title">{% translate 'Login' %}</h1>
-            <p class="yf-muted">{% translate 'Melde dich an, um deine Tools zu nutzen.' %}</p>
+    <main class="yf-auth-box" aria-labelledby="login-title">
+        <div class="yf-auth-icon yf-rise" style="--i:1"><img src="{% static 'app/icons/pwa-icon-192.png' %}" alt=""></div>
+        <h1 id="login-title" class="yf-rise" style="--i:2">{% translate 'Login' %}</h1>
+        <p class="yf-sub yf-rise" style="--i:3">{% translate 'Melde dich an, um deine Tools zu nutzen.' %}</p>
 
-            {% if access_locked %}
-                <div class="yf-alert is-warn">
-                    <span><b>{% translate 'Login vorübergehend gesperrt' %}</b><br>
-                    <span class="yf-muted">{% if access_settings.lock_message %}{{ access_settings.lock_message }}{% else %}{% translate 'Normale Nutzer können sich aktuell nicht einloggen. Admins können sich weiterhin anmelden.' %}{% endif %}</span></span>
-                </div>
-            {% endif %}
+        {% if access_locked %}
+            <p class="yf-notice is-warn" style="margin: 0 auto 16px">
+                <span><b>{% translate 'Login vorübergehend gesperrt' %}</b><br>
+                <span class="yf-muted">{% if access_settings.lock_message %}{{ access_settings.lock_message }}{% else %}{% translate 'Normale Nutzer können sich aktuell nicht einloggen. Admins können sich weiterhin anmelden.' %}{% endif %}</span></span>
+            </p>
+        {% endif %}
 
-            {% if messages %}
-                <div class="yf-errors" role="status">{% for message in messages %}<div>{{ message }}</div>{% endfor %}</div>
-            {% endif %}
+        {% if messages %}
+            <div class="yf-hint" role="status">{% for message in messages %}<div>{{ message }}</div>{% endfor %}</div>
+        {% endif %}
 
-            {% if form.errors %}
-                <div class="yf-errors" role="alert">
-                    {% for field in form %}{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}{% endfor %}
-                    {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
-                </div>
-            {% endif %}
-
-            {% if keycloak_login_enabled %}
-                <form method="post" action="{% url 'openid_connect_login' 'keycloak' %}">
-                    {% csrf_token %}
-                    <input type="hidden" name="process" value="login">
-                    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-                    <button class="yf-btn is-accent is-block" type="submit">{% translate 'Mit yfserver-Konto anmelden' %}</button>
-                </form>
-            {% endif %}
-
-            {% if oidc_only %}
-            <details class="auth-break-glass" {% if form.errors %}open{% endif %}>
-                <summary class="yf-divider">{% translate 'Notfall-Login für Administratoren' %}</summary>
-            {% elif keycloak_login_enabled %}
-            <div class="yf-divider">{% translate 'oder' %}</div>
-            {% endif %}
-
-                <form method="post" class="yf-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="next" value="{{ next }}">
-                    <input type="hidden" name="process" value="login">
-                    <label class="yf-field" for="{{ form.username.id_for_label }}"><span>{% translate 'Benutzername' %}</span>{{ form.username }}</label>
-                    <label class="yf-field" for="{{ form.password.id_for_label }}"><span>{% translate 'Passwort' %}</span>{{ form.password }}</label>
-                    <div class="auth-captcha">{{ form.captcha }}</div>
-                    <p><button class="yf-btn is-ghost is-block" type="submit">{% translate 'Einloggen' %}</button></p>
-                </form>
-
-            {% if oidc_only %}
-            </details>
-            {% else %}
-            <div class="links">
-                <a href="{% url 'password_reset' %}">{% translate 'Passwort vergessen?' %}</a>
-                <span>{% translate 'Noch keinen Account?' %} <a href="{% url 'signup' %}">{% translate 'Account erstellen' %}</a></span>
+        {% if form.errors %}
+            <div class="yf-errors" role="alert">
+                {% for field in form %}{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}{% endfor %}
+                {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
             </div>
-            {% endif %}
-        </section>
-    </main>
-</div>
-<footer class="yf-foot">
-    <div class="yf-wrap">
-        <span>MyTools · {% translate 'Teil von' %} yfserver.de</span>
-        <div class="yf-seg" data-yf-theme role="group" aria-label="{% translate 'Farbmodus' %}">
-            <button type="button" data-mode="auto">auto</button><button type="button" data-mode="light">{% translate 'hell' %}</button><button type="button" data-mode="dark">{% translate 'dunkel' %}</button>
+        {% endif %}
+
+        {% if keycloak_login_enabled %}
+            <form class="yf-rise" style="--i:4" method="post" action="{% url 'openid_connect_login' 'keycloak' %}">
+                {% csrf_token %}
+                <input type="hidden" name="process" value="login">
+                {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+                <button class="yf-btn is-primary" type="submit">{% translate 'Mit yfserver-Konto anmelden' %} <span class="yf-arr">→</span></button>
+            </form>
+        {% endif %}
+
+        {% if oidc_only %}
+        <details class="auth-break-glass yf-fold yf-rise" style="--i:5" {% if form.errors %}open{% endif %}>
+            <summary>{% translate 'Notfall-Login für Administratoren' %}</summary>
+        {% elif keycloak_login_enabled %}
+        <div class="yf-fold yf-rise" style="--i:5"><p class="yf-small yf-faint" style="margin: 0">{% translate 'oder' %}</p>
+        {% else %}
+        <div class="yf-rise" style="--i:4">
+        {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <input type="hidden" name="process" value="login">
+                <div class="yf-field"><label for="{{ form.username.id_for_label }}">{% translate 'Benutzername' %}</label>{{ form.username }}</div>
+                <div class="yf-field"><label for="{{ form.password.id_for_label }}">{% translate 'Passwort' %}</label>{{ form.password }}</div>
+                <div class="auth-captcha">{{ form.captcha }}</div>
+                <button class="yf-btn {% if not keycloak_login_enabled %}is-primary{% endif %}" type="submit">{% translate 'Einloggen' %}</button>
+            </form>
+
+        {% if oidc_only %}
+        </details>
+        {% else %}
         </div>
-    </div>
-</footer>
+        <div class="yf-auth-links yf-rise" style="--i:6">
+            <a href="{% url 'password_reset' %}">{% translate 'Passwort vergessen?' %}</a>
+            <span>{% translate 'Noch keinen Account?' %} <a href="{% url 'signup' %}">{% translate 'Account erstellen' %}</a></span>
+        </div>
+        {% endif %}
+    </main>
+
+    <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate 'Alle Apps' %}</a><span>MyTools · {% translate 'Teil von' %} yfserver.de</span></footer>
 </body>
 </html>
