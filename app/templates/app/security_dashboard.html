@@ -1,11 +1,11 @@
 {% extends "app/base.html" %}
 {% load i18n %}
-{% load static %}
+{% load static static_versioning %}
 
 {% block title %}{% translate 'Sicherheits-Dashboard' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/security_dashboard.css' %}?v=20260618-1">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/security_dashboard.css' %}">
 {% endblock %}
 
 {% block content %}

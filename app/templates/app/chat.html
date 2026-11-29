@@ -1,5 +1,5 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% load media_performance %}
 
@@ -8,7 +8,7 @@
 {% block body_class %}chat-page-body{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/chat.css' %}?v=20260627-chat-no-room-theme-20260704-chat-deleted-placeholder">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/chat.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -387,5 +387,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/chat.js' %}?v=20260627-chat-no-room-theme-20260704-chat-deleted-placeholder" defer></script>
+    <script src="{% versioned_static 'app/js/chat.js' %}" defer></script>
 {% endblock %}

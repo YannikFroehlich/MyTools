@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}2048 • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/game_2048.css' %}?v=2048-slide-v5">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/game_2048.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -87,5 +87,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/game_2048.js' %}?v=2048-slide-v5" defer></script>
+    <script src="{% versioned_static 'app/js/game_2048.js' %}" defer></script>
 {% endblock %}

@@ -1,5 +1,5 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% load media_performance %}
 
@@ -7,7 +7,7 @@
 
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/users.css' %}?v=20260628-users-box-specificity">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/users.css' %}">
 {% endblock %}
 
 
@@ -171,6 +171,6 @@
 </section>
 {% endblock %}
 {% block extra_js %}
-    <script src="{% static 'app/js/user_presence.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/user_presence.js' %}" defer></script>
 {% endblock %}
 

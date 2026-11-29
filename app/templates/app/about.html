@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Über' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/about.css' %}?v=20260627-about-theme-refresh">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/about.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -366,5 +366,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/about.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/about.js' %}" defer></script>
 {% endblock %}

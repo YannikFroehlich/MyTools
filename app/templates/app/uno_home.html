@@ -1,15 +1,15 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate 'Uno' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/uno.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/uno.css' %}">
 {% endblock %}
 
 {% block scripts %}
 {{ block.super }}
-<script defer src="{% static 'app/js/uno.js' %}?v=20260616-action-post-fix"></script>
+<script defer src="{% versioned_static 'app/js/uno.js' %}"></script>
 {% endblock %}
 
 {% block content %}

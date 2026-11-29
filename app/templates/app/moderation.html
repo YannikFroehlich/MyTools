@@ -1,15 +1,15 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Moderation" %} • MyTools{% endblock %}
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/platform.css' %}">
-    <link rel="stylesheet" href="{% static 'app/css/moderation.css' %}?v=20260802-device-rules-2">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/platform.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/moderation.css' %}">
 {% endblock %}
 {% block scripts %}
     {{ block.super }}
-    <script src="{% static 'app/js/moderation.js' %}?v=20260802-device-rules" defer></script>
+    <script src="{% versioned_static 'app/js/moderation.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}

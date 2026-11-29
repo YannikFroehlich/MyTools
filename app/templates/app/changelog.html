@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate "Was ist neu?" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/community_features.css' %}?v=20260625-changelog-theme-boxes">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/community_features.css' %}">
 {% endblock %}
 
 {% block content %}

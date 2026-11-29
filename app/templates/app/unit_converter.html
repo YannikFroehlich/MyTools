@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Einheitenrechner" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/unit_converter.css' %}?v=20260619-shell-spacing">
+<link rel="stylesheet" href="{% versioned_static 'app/css/unit_converter.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -118,5 +118,5 @@
 
 {% block extra_js %}
     {{ converter_labels|json_script:"converter-labels" }}
-    <script src="{% static 'app/js/unit_converter.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/unit_converter.js' %}" defer></script>
 {% endblock %}

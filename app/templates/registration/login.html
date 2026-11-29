@@ -1,4 +1,4 @@
-{% load static i18n %}<!DOCTYPE html>
+{% load static i18n static_versioning %}<!DOCTYPE html>
 {# Login page in the shared yfserver design v2 (static/yfserver/, source: yfserver-infra/design). #}
 <html lang="{{ LANGUAGE_CODE|default:'de' }}">
 <head>
@@ -8,8 +8,8 @@
     <link rel="icon" href="{% static 'app/icons/cloud-solid.png' %}">
     <link rel="apple-touch-icon" href="{% static 'app/icons/pwa-icon-180.png' %}">
     <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{% static 'yfserver/yfserver.css' %}?v=3">
-    <script src="{% static 'yfserver/yfserver.js' %}?v=3"></script>
+    <link rel="stylesheet" href="{% versioned_static 'yfserver/yfserver.css' %}">
+    <script src="{% versioned_static 'yfserver/yfserver.js' %}"></script>
     <style>
         :root { --yf-glow: color-mix(in srgb, var(--yf-mytools) 38%, transparent); }
         .auth-captcha { margin-top: 14px; display: flex; justify-content: center; overflow: hidden; }

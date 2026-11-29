@@ -1,15 +1,15 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{{ lobby.name }} • {% translate 'Skribble' %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/skribble.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/skribble.css' %}">
 {% endblock %}
 
 {% block scripts %}
 {{ block.super }}
-<script defer src="{% static 'app/js/skribble.js' %}"></script>
+<script defer src="{% versioned_static 'app/js/skribble.js' %}"></script>
 {% endblock %}
 
 {% block content %}

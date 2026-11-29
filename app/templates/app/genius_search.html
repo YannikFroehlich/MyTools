@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Genius Search' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/genius_search.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/genius_search.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -47,5 +47,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/genius_search.js' %}?v=20260628-i18n-labels" defer></script>
+    <script src="{% versioned_static 'app/js/genius_search.js' %}" defer></script>
 {% endblock %}

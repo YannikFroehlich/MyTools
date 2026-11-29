@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Uhr' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/clock.css' %}?v=20260705-timer-scroll">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/clock.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -359,5 +359,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/clock.js' %}?v=20260705-timer-scroll" defer></script>
+    <script src="{% versioned_static 'app/js/clock.js' %}" defer></script>
 {% endblock %}

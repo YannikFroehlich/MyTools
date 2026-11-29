@@ -1,8 +1,8 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Dateifreigabe" %} • MyTools{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'app/css/performance_tools.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% versioned_static 'app/css/performance_tools.css' %}">{% endblock %}
 
 {% block content %}
 <section class="perf-page share-access-page">

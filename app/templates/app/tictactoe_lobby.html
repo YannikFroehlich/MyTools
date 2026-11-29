@@ -1,15 +1,15 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{{ game.name }} • {% translate 'Tic Tac Toe' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/tictactoe.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/tictactoe.css' %}">
 {% endblock %}
 
 {% block scripts %}
 {{ block.super }}
-<script defer src="{% static 'app/js/tictactoe.js' %}?v=20260616-reset-fix"></script>
+<script defer src="{% versioned_static 'app/js/tictactoe.js' %}"></script>
 {% endblock %}
 
 {% block content %}

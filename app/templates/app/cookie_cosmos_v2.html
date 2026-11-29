@@ -1,12 +1,12 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 
 {% block title %}Cookie Cosmos V2 • MyTools{% endblock %}
 
 {% block body_class %}cookie-cosmos-v2-page{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/cookie_cosmos_v2.css' %}?v=20260716-cookie-cosmos-v2-overhaul">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/cookie_cosmos_v2.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -262,5 +262,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/cookie_cosmos_v2.js' %}?v=20260716-cookie-cosmos-v2-overhaul" defer></script>
+    <script src="{% versioned_static 'app/js/cookie_cosmos_v2.js' %}" defer></script>
 {% endblock %}

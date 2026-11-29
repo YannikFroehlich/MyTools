@@ -1,15 +1,15 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{{ game.name }} • {% translate 'Kniffel' %}{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/kniffel.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/kniffel.css' %}">
 {% endblock %}
 
 {% block scripts %}
 {{ block.super }}
-<script defer src="{% static 'app/js/kniffel.js' %}?v=20260616-action-post-fix"></script>
+<script defer src="{% versioned_static 'app/js/kniffel.js' %}"></script>
 {% endblock %}
 
 {% block content %}

@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Budget-Tracker" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/budget_tracker.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/budget_tracker.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -350,5 +350,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/budget_tracker.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/budget_tracker.js' %}" defer></script>
 {% endblock %}

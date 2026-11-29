@@ -1,12 +1,12 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% load media_performance %}
 
 {% block title %}{% translate 'Startseite' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/home.css' %}?v=20260714-search-focus-state">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/home.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -1289,5 +1289,5 @@
 
 {% block extra_js %}
     {{ home_labels|json_script:"home-labels" }}
-    <script src="{% static 'app/js/home.js' %}?v=20260704-clock-meridiem-nowrap" defer></script>
+    <script src="{% versioned_static 'app/js/home.js' %}" defer></script>
 {% endblock %}

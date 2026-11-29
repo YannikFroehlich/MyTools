@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Wissenschaftlicher Rechner" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/calculator.css' %}?v=20260618-2">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/calculator.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -217,5 +217,5 @@
             unknownConstant: "{{ calculator_unknown_constant|escapejs }}"
         };
     </script>
-    <script src="{% static 'app/js/calculator.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/calculator.js' %}" defer></script>
 {% endblock %}

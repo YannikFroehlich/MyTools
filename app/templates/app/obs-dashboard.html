@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'OBS Dashboard' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/obs-dashboard.css' %}?v=20260628-obs-bg-sync">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/obs-dashboard.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -173,5 +173,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script type="module" src="{% static 'app/js/obs-dashboard.js' %}"></script>
+    <script type="module" src="{% versioned_static 'app/js/obs-dashboard.js' %}"></script>
 {% endblock %}

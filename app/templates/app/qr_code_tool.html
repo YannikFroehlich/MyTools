@@ -1,16 +1,16 @@
 {% extends "app/base.html" %}
 {% load i18n %}
-{% load static %}
+{% load static static_versioning %}
 
 {% block title %}{% translate 'QR-Code Tool' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/qr_code_tool.css' %}?v=20260705-meta-theme">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/qr_code_tool.css' %}">
 {% endblock %}
 
 {% block scripts %}
     {{ block.super }}
-    <script src="{% static 'app/js/qr_code_tool.js' %}?v=20260619-color-field-surface-v2" defer></script>
+    <script src="{% versioned_static 'app/js/qr_code_tool.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}
