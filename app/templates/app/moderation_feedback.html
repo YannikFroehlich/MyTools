@@ -1,13 +1,13 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Feedback verwalten" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/platform.css' %}">
-    <link rel="stylesheet" href="{% static 'app/css/moderation.css' %}?v=20260801-feedback-list">
-    <link rel="stylesheet" href="{% static 'app/css/moderation_feedback.css' %}?v=20260801-styleguide">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/platform.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/moderation.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/moderation_feedback.css' %}">
 {% endblock %}
 
 {% block content %}

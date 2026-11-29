@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Stream-Deck" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/stream_deck.css' %}?v=20260705-modal-theme">
+<link rel="stylesheet" href="{% versioned_static 'app/css/stream_deck.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -551,5 +551,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script type="module" src="{% static 'app/js/stream_deck.js' %}?v=20260628-stream-deck-i18n-labels"></script>
+<script type="module" src="{% versioned_static 'app/js/stream_deck.js' %}"></script>
 {% endblock %}

@@ -2001,7 +2001,7 @@ class HomeViewTests(BaseTestCase):
         response = self.client.get(reverse("home"))
         styles = (settings.BASE_DIR / "app" / "static" / "app" / "css" / "home.css").read_text(encoding="utf-8")
 
-        self.assertContains(response, "20260714-search-focus-state")
+        self.assertRegex(response.content.decode(), r"app/css/home\.css\?v=[0-9a-f]{12}")
         self.assertIn("#google-search-input:is(:focus, :focus-visible, :active)", styles)
         self.assertRegex(
             styles,
@@ -2750,7 +2750,7 @@ class TrashTests(BaseTestCase):
         self.assertIn(".trash-item.is-theme", css)
         self.assertIn("body.theme-lunora-mode .trash-page", css)
         self.assertIn("--trash-surface: var(--lunora-theme-panel)", css)
-        self.assertContains(response, "20260627-theme-trash")
+        self.assertRegex(response.content.decode(), r"app/css/trash\.css\?v=[0-9a-f]{12}")
 
     def test_restore_makes_all_supported_types_active_again(self):
         note, widget, shortcut, share = self.create_deleted_items()
@@ -2838,7 +2838,7 @@ class StaticPageTests(BaseTestCase):
         css = (Path(settings.BASE_DIR) / "app" / "static" / "app" / "css" / "about.css").read_text(encoding="utf-8")
         template = (Path(settings.BASE_DIR) / "app" / "templates" / "app" / "about.html").read_text(encoding="utf-8")
 
-        self.assertIn("20260627-about-theme-refresh", template)
+        self.assertIn("{% versioned_static 'app/css/about.css' %}", template)
         self.assertIn("Theme-driven about page refresh", css)
         self.assertIn("body.theme-lunora-mode .about-hero-panel", css)
         self.assertIn("body.dark-mode.theme-lunora-mode .about-hero-copy", css)
@@ -3434,7 +3434,7 @@ class ChatEnhancementTests(BaseTestCase):
         css = (settings.BASE_DIR / "app" / "static" / "app" / "css" / "chat.css").read_text(encoding="utf-8")
         response = self.client.get(reverse("chat_room", args=[self.room.id]))
 
-        self.assertContains(response, "20260627-chat-no-room-theme")
+        self.assertRegex(response.content.decode(), r"app/css/chat\.css\?v=[0-9a-f]{12}")
         self.assertIn("Theme-driven chat surface refresh", css)
         self.assertIn("body.theme-lunora-mode .chat-layout", css)
         self.assertIn("--theme-accent-start: #b78a55 !important", css)
@@ -3753,7 +3753,7 @@ class WeatherViewTests(BaseTestCase):
         css = (settings.BASE_DIR / "app" / "static" / "app" / "css" / "weather.css").read_text(encoding="utf-8")
         template = (settings.BASE_DIR / "app" / "templates" / "app" / "weather.html").read_text(encoding="utf-8")
 
-        self.assertIn("20260705-hourly-list-bg-reset", template)
+        self.assertIn("{% versioned_static 'app/css/weather.css' %}", template)
         self.assertIn("Theme-driven weather unit select cleanup", css)
         self.assertIn("Theme-driven weather search input and full select hit area", css)
         self.assertIn("Theme-driven weather surfaces refresh", css)

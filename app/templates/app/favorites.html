@@ -1,9 +1,9 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Favoriten" %} • MyTools{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'app/css/platform.css' %}?v=20260618-access-state">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% versioned_static 'app/css/platform.css' %}">{% endblock %}
 
 {% block content %}
 <section class="platform-page" data-device-filter-surface>

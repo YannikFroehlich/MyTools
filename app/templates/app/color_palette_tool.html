@@ -1,17 +1,17 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Color Palette Tool" %} • MyTools{% endblock %}
 
 {% block extra_css %}
     {{ block.super }}
-    <link rel="stylesheet" href="{% static 'app/css/color_palette_tool.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/color_palette_tool.css' %}">
 {% endblock %}
 
 {% block scripts %}
     {{ block.super }}
-    <script src="{% static 'app/js/color_palette_tool.js' %}?v=20260628-i18n-labels" defer></script>
+    <script src="{% versioned_static 'app/js/color_palette_tool.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}

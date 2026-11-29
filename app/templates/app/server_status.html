@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate "System-Monitor" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/community_features.css' %}?v=20260619-status-icon-alignment">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/community_features.css' %}">
 {% endblock %}
 
 {% block content %}

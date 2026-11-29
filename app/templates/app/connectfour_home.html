@@ -1,15 +1,15 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate 'Vier gewinnt' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/connectfour.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/connectfour.css' %}">
 {% endblock %}
 
 {% block scripts %}
 {{ block.super }}
-<script defer src="{% static 'app/js/connectfour.js' %}"></script>
+<script defer src="{% versioned_static 'app/js/connectfour.js' %}"></script>
 {% endblock %}
 
 {% block content %}

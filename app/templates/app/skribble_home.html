@@ -1,10 +1,10 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate 'Skribble' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/skribble.css' %}">
+<link rel="stylesheet" href="{% versioned_static 'app/css/skribble.css' %}">
 {% endblock %}
 
 {% block content %}

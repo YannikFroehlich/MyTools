@@ -1,11 +1,11 @@
 {% extends "app/base.html" %}
 {% load i18n %}
-{% load static %}
+{% load static static_versioning %}
 
 {% block title %}{% translate 'Zwei-Faktor-Authentifizierung' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/security.css' %}?v=20260618-1">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/security.css' %}">
 {% endblock %}
 
 {% block content %}

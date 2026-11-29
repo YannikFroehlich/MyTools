@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Notizen" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'app/css/notes.css' %}?v=20260801-editor-scroll">
+<link rel="stylesheet" href="{% versioned_static 'app/css/notes.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -267,5 +267,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'app/js/notes.js' %}?v=20260801-editor-v2" defer></script>
+<script src="{% versioned_static 'app/js/notes.js' %}" defer></script>
 {% endblock %}

@@ -1,13 +1,13 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% load media_performance %}
 
 {% block title %}{% translate "Profilkarten-Designer" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/profile.css' %}">
-    <link rel="stylesheet" href="{% static 'app/css/profile_card_designer.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/profile.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/profile_card_designer.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -178,5 +178,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/profile_card_designer.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/profile_card_designer.js' %}" defer></script>
 {% endblock %}

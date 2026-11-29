@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Drift Circuit Pro" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/drift_circuit.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/drift_circuit.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -176,5 +176,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/drift_circuit.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/drift_circuit.js' %}" defer></script>
 {% endblock %}
