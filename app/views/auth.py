@@ -9,12 +9,14 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView, LogoutView
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext_lazy as _
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods, require_POST
 from django_recaptcha.fields import ReCaptchaField
 from django_recaptcha.widgets import ReCaptchaV2Checkbox
@@ -164,6 +166,49 @@ class KeycloakAwareLogoutView(LogoutView):
         return HttpResponseRedirect(
             f"{settings.OIDC_ISSUER}/protocol/openid-connect/logout?{query}"
         )
+
+
+@csrf_exempt
+@never_cache
+@require_POST
+def oidc_backchannel_logout(request):
+    """OIDC Back-Channel Logout: Keycloak POSTs a signed logout token, we end the matching sessions."""
+    from allauth.socialaccount.models import SocialAccount
+    from django.contrib.auth import SESSION_KEY
+    from django.contrib.sessions.models import Session
+
+    from ..adapters import KEYCLOAK_PROVIDER_ID, OIDC_SID_SESSION_KEY
+    from ..oidc_backchannel import LogoutTokenError, verify_logout_token
+
+    if not settings.KEYCLOAK_LOGIN_ENABLED:
+        raise Http404
+    try:
+        claims = verify_logout_token(
+            request.POST.get("logout_token", ""),
+            issuer=settings.OIDC_ISSUER,
+            client_id=settings.OIDC_CLIENT_ID,
+            user_agent="MyTools",
+        )
+    except LogoutTokenError:
+        return HttpResponseBadRequest("invalid logout token")
+
+    sid = claims.get("sid")
+    user_ids = set()
+    if not sid:
+        user_ids = {
+            str(pk)
+            for pk in SocialAccount.objects.filter(
+                provider=KEYCLOAK_PROVIDER_ID, uid=claims["sub"]
+            ).values_list("user_id", flat=True)
+        }
+    # ponytail: O(n) decode over all live sessions; add a sid -> session table if sessions grow large.
+    doomed = []
+    for session in Session.objects.filter(expire_date__gt=timezone.now()).iterator():
+        data = session.get_decoded()
+        if (sid and data.get(OIDC_SID_SESSION_KEY) == sid) or (not sid and data.get(SESSION_KEY) in user_ids):
+            doomed.append(session.session_key)
+    Session.objects.filter(session_key__in=doomed).delete()
+    return HttpResponse(status=200)
 
 
 @require_http_methods(["GET", "POST"])
