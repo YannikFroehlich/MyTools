@@ -1,16 +1,16 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Datei-Konverter' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/file_converter.css' %}?v=20260617-contrast-polish">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/file_converter.css' %}">
 {% endblock %}
 
 {% block scripts %}
     {{ block.super }}
-    <script src="{% static 'app/js/file_converter.js' %}?v=20260628-i18n-labels" defer></script>
+    <script src="{% versioned_static 'app/js/file_converter.js' %}" defer></script>
 {% endblock %}
 
 {% block content %}

@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Urlaubsplaner" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/vacation_planner.css' %}?v=20260707-vacation-planner-theme-fields">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/vacation_planner.css' %}">
 {% endblock %}
 
 {% block body_class %}vacation-planner-body{% endblock %}
@@ -358,6 +358,6 @@
 {% block extra_js %}
     {{ all_holidays|json_script:"vacation-holidays-data" }}
     {{ planner_labels|json_script:"vacation-planner-labels" }}
-    <script src="{% static 'app/js/vacation_planner.js' %}?v=20260707-vacation-dashboard" defer></script>
+    <script src="{% versioned_static 'app/js/vacation_planner.js' %}" defer></script>
 {% endblock %}
 

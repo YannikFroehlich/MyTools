@@ -1,10 +1,10 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Papierkorb" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/trash.css' %}?v=20260627-theme-trash">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/trash.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -91,5 +91,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/trash.js' %}?v=20260621-1" defer></script>
+    <script src="{% versioned_static 'app/js/trash.js' %}" defer></script>
 {% endblock %}

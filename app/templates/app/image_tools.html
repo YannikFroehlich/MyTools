@@ -1,8 +1,8 @@
 {% extends "app/base.html" %}
-{% load static i18n %}
+{% load static i18n static_versioning %}
 
 {% block title %}{% translate "Bild Tools" %} • MyTools{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'app/css/performance_tools.css' %}?v=20260705-image-result-theme">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% versioned_static 'app/css/performance_tools.css' %}">{% endblock %}
 
 {% block content %}
 <section class="perf-page image-tool-page">
@@ -153,4 +153,4 @@
 </section>
 {% endblock %}
 
-{% block extra_js %}<script src="{% static 'app/js/image_tools.js' %}" defer></script>{% endblock %}
+{% block extra_js %}<script src="{% versioned_static 'app/js/image_tools.js' %}" defer></script>{% endblock %}

@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Avatar Wiki' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/avatar_wiki.css' %}?v=20260618-2">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/avatar_wiki.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -90,5 +90,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/avatar_wiki.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/avatar_wiki.js' %}" defer></script>
 {% endblock %}

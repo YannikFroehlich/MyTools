@@ -1,9 +1,9 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{{ lobby.name }} • {% translate 'Werwolf' %} • MyTools{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'app/css/werewolf.css' %}">{% endblock %}
-{% block scripts %}{{ block.super }}<script defer src="{% static 'app/js/werewolf.js' %}"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% versioned_static 'app/css/werewolf.css' %}">{% endblock %}
+{% block scripts %}{{ block.super }}<script defer src="{% versioned_static 'app/js/werewolf.js' %}"></script>{% endblock %}
 
 {% block content %}
 <main class="ww-page ww-game-page" id="ww-game"

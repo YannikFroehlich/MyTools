@@ -17,7 +17,7 @@ This is a Django 5.2 project named `MyTools`. Project configuration lives in `My
 
 ## Coding Style & Naming Conventions
 
-Use conventional Django/Python style: 4-space indentation, `snake_case` functions and variables, `PascalCase` classes, and clear model/view names. Keep feature-specific view logic in the matching module under `app/views/`. Name templates and static assets by feature, for example `budget_tracker.html`, `budget_tracker.js`, and `budget_tracker.css`.
+Use conventional Django/Python style: 4-space indentation, `snake_case` functions and variables, `PascalCase` classes, and clear model/view names. Keep feature-specific view logic in the matching module under `app/views/`. Name templates and static assets by feature, for example `budget_tracker.html`, `budget_tracker.js`, and `budget_tracker.css`. Link CSS and JS with `{% load static_versioning %}` and `{% versioned_static 'app/css/x.css' %}`: it appends a content hash, so changed files reach browsers (Caddy caches `/static/` for 7 days) without a manual `?v=`.
 
 ## Mandatory UI Style Guide
 

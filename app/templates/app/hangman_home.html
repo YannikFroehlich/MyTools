@@ -1,10 +1,10 @@
 {% extends 'app/base.html' %}
-{% load i18n static %}
+{% load i18n static static_versioning %}
 
 {% block title %}{% translate 'Hangman' %} • MyTools{% endblock %}
 
-{% block extra_css %}<link rel="stylesheet" href="{% static 'app/css/hangman.css' %}">{% endblock %}
-{% block scripts %}{{ block.super }}<script defer src="{% static 'app/js/hangman.js' %}"></script>{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% versioned_static 'app/css/hangman.css' %}">{% endblock %}
+{% block scripts %}{{ block.super }}<script defer src="{% versioned_static 'app/js/hangman.js' %}"></script>{% endblock %}
 
 {% block content %}
 <main class="hm-page hm-home-page" data-home-state-url="{% url 'hangman_home_state_api' %}" data-empty-invites-label="{% translate 'Du hast aktuell keine offenen Hangman-Einladungen.' %}" data-empty-games-label="{% translate 'Du hast noch keinen Hangman-Raum.' %}" data-from-label="{% translate 'von' %}" data-accept-label="{% translate 'Annehmen' %}" data-decline-label="{% translate 'Ablehnen' %}" data-round-label="{% translate 'Runde' %}">

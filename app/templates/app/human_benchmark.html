@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Human Benchmark' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/human_benchmark.css' %}?v=20260626-human-benchmark-theme-scoreboard">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/human_benchmark.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -155,5 +155,5 @@
 {% block extra_js %}
     {{ benchmark_labels|json_script:"benchmark-labels" }}
     {{ score_data|json_script:"benchmark-score-data" }}
-    <script src="{% static 'app/js/human_benchmark.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/human_benchmark.js' %}" defer></script>
 {% endblock %}

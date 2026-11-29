@@ -2,8 +2,8 @@
 
 collectstatic-time CSS/JS minification using pure-Python minifiers (no Node.js
 required, so this works unchanged in the slim production Docker image). File
-names are left untouched - cache-busting stays on the existing manual `?v=`
-query-string scheme used in templates, so this only shrinks file contents.
+names are left untouched - cache-busting is the content hash `versioned_static`
+(app/templatetags/static_versioning.py) appends, so this only shrinks file contents.
 """
 from django.contrib.staticfiles.storage import StaticFilesStorage
 from django.core.files.base import ContentFile

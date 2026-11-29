@@ -1,4 +1,4 @@
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% load cache %}
 {% load media_performance %}
@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" href="{% static 'app/icons/pwa-icon-180.png' %}">
     <title>{% block title %}MyTools{% endblock %}{{ title_suffix }}</title>
 
-    <link rel="stylesheet" href="{% static 'app/css/core.css' %}?v=20260802-device-targets">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/core.css' %}">
     {% if fontawesome_kit_key and use_fontawesome_kit %}
         <link rel="preconnect" href="https://kit.fontawesome.com" crossorigin>
         <script src="https://kit.fontawesome.com/{{ fontawesome_kit_key }}.js" crossorigin="anonymous" defer></script>
@@ -40,9 +40,9 @@
     {% endif %}
 
     {% block extra_css %}{% endblock %}
-    <link rel="stylesheet" href="{% static 'app/css/tool_pages.css' %}?v=20260623-notes-style-fix">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/tool_pages.css' %}">
     {% block scripts %}
-        <script src="{% static 'app/js/base.js' %}?v=20260802-device-targets" defer></script>
+        <script src="{% versioned_static 'app/js/base.js' %}" defer></script>
     {% endblock %}
 </head>
 <body class="{% if request.user.is_authenticated %}has-mobile-bottom-nav {% endif %}{% block body_class %}{% endblock %}"{% if request.user.is_authenticated %} data-live-status-url="{% url 'live_status_api' %}" data-live-status-ws-url="/ws/live-status/" data-notification-counts-url="{% url 'notification_counts_api' %}" data-notification-center-url="{% url 'notification_center_api' %}" data-notification-dismiss-url="{% url 'notification_dismiss_api' %}" data-notification-dismiss-all-url="{% url 'notification_dismiss_all_api' %}" data-global-search-url="{% url 'global_search_api' %}" data-access-locked-label="{% translate 'Unveröffentlicht' %}" data-access-locked-title="{% translate 'Unveröffentlicht' %}" data-access-restricted-label="{% translate 'Unveröffentlicht' %}" data-access-restricted-title="{% translate 'Unveröffentlicht' %}" data-access-hidden-label="{% translate 'Versteckt' %}" data-access-hidden-title="{% translate 'Versteckt' %}"{% endif %}>

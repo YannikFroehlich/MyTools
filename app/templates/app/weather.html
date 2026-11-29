@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate 'Wetter' %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/weather.css' %}?v=20260705-hourly-list-bg-reset">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/weather.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -256,5 +256,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/weather.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/weather.js' %}" defer></script>
 {% endblock %}

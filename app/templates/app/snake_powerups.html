@@ -1,11 +1,11 @@
 {% extends 'app/base.html' %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}Snake • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/snake_powerups.css' %}?v=20260701-snake-profile-sync">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/snake_powerups.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -177,5 +177,5 @@
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/snake_powerups.js' %}?v=20260701-snake-profile-sync" defer></script>
+    <script src="{% versioned_static 'app/js/snake_powerups.js' %}" defer></script>
 {% endblock %}

@@ -1,11 +1,11 @@
 {% extends "app/base.html" %}
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 
 {% block title %}{% translate "Randomizer" %} • MyTools{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'app/css/randomizer_tools.css' %}">
+    <link rel="stylesheet" href="{% versioned_static 'app/css/randomizer_tools.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -134,5 +134,5 @@ Tom</textarea></label>
 {% endblock %}
 
 {% block extra_js %}
-    <script src="{% static 'app/js/randomizer_tools.js' %}" defer></script>
+    <script src="{% versioned_static 'app/js/randomizer_tools.js' %}" defer></script>
 {% endblock %}
