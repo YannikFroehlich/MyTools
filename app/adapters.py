@@ -15,6 +15,8 @@ KEYCLOAK_PROVIDER_ID = "keycloak"
 KEYCLOAK_ADMIN_GROUP = "admins"
 # Set when the session was opened through Keycloak, so logout can end the Keycloak session too.
 KEYCLOAK_SESSION_KEY = "keycloak_login"
+# Keycloak session id (`sid` of the ID token); a back-channel logout for it ends this session.
+OIDC_SID_SESSION_KEY = "oidc_sid"
 
 
 def keycloak_claims(sociallogin):
@@ -59,6 +61,10 @@ class MyToolsSocialAccountAdapter(DefaultSocialAccountAdapter):
 
         if is_keycloak:
             request.session[KEYCLOAK_SESSION_KEY] = True
+            # Only the ID token carries `sid`; Keycloak's userinfo does not.
+            sid = ((sociallogin.account.extra_data or {}).get("id_token") or {}).get("sid")
+            if sid:
+                request.session[OIDC_SID_SESSION_KEY] = sid
         return super().pre_social_login(request, sociallogin)
 
     def _apply_keycloak_groups(self, request, sociallogin, user):
