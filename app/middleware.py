@@ -155,6 +155,7 @@ class LoginRequiredMiddleware:
         exempt_prefixes = (
             "/accounts/",
             reverse("signup"),
+            reverse("oidc_backchannel_logout"),
             "/i18n/",
             "/admin/",
             "/media-thumb/",
