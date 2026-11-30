@@ -944,6 +944,9 @@ class AuthViewTests(BaseTestCase):
         response = self.client.get(reverse("login"))
 
         self.assertContains(response, "g-recaptcha")
+        # Google's script is only injected on use of the password form, never as a plain <script src>.
+        self.assertNotContains(response, '<script src="https://www.google.com/recaptcha/api.js')
+        self.assertContains(response, "/recaptcha/api.js")
 
 
 
