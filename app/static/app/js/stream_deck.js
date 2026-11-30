@@ -1,4 +1,5 @@
-const OBS_WEBSOCKET_MODULE_URL = "https://cdn.jsdelivr.net/npm/obs-websocket-js@5.0.6/+esm";
+// Self-hosted copy (app/vendor), resolved relative to this file like a static import.
+const OBS_WEBSOCKET_MODULE_URL = new URL("../vendor/obs-websocket-js-5.0.6/obs-ws.min.js", import.meta.url).href;
 let obsWebSocketClassPromise = null;
 
 function loadObsWebSocketClass() {

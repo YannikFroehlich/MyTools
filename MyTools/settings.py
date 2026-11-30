@@ -112,8 +112,6 @@ for csrf_host in [*ALLOWED_HOSTS, DOMAIN]:
     if origin not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(origin)
 
-FONTAWESOME_KIT_KEY = os.getenv("FONTAWESOME_KIT_KEY", "")
-USE_FONTAWESOME_KIT = os.getenv("USE_FONTAWESOME_KIT", "False").lower() in {"1", "true", "yes", "on"}
 OPEN_FOOD_FACTS_USER_AGENT = os.getenv(
     "OPEN_FOOD_FACTS_USER_AGENT",
     "MyTools/1.0 (shopping-list)",
@@ -190,7 +188,6 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
-                'app.context_processors.fontawesome_kit',
                 'app.context_processors.analytics_settings',
                 'app.context_processors.title_suffix',
                 'app.context_processors.login_settings',
@@ -423,15 +420,15 @@ X_FRAME_OPTIONS = "DENY"
 CSP_REPORT_ONLY = os.getenv("CSP_REPORT_ONLY", "True").lower() in {"1", "true", "yes", "on"}
 DEFAULT_CSP_POLICY = (
     "default-src 'self'; "
-    "script-src 'self' 'unsafe-inline' https://kit.fontawesome.com https://cdnjs.cloudflare.com "
+    "script-src 'self' 'unsafe-inline' "
     "https://www.googletagmanager.com https://www.google-analytics.com "
     "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; "
-    "font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://ka-f.fontawesome.com; "
+    "style-src 'self' 'unsafe-inline'; "
+    "font-src 'self' data:; "
     "img-src 'self' data: blob: https:; "
     "media-src 'self' data: blob:; "
     "connect-src 'self' ws: wss: https://www.google-analytics.com https://region1.google-analytics.com "
-    "https://accounts.spotify.com https://api.spotify.com https://ka-f.fontawesome.com; "
+    "https://accounts.spotify.com https://api.spotify.com; "
     "frame-src https://www.google.com/recaptcha/; "
     "object-src 'none'; "
     "base-uri 'self'; "

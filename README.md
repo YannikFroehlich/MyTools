@@ -613,8 +613,6 @@ VOICEMOD_API_KEY=dein_voicemod_api_key
 VOICEMOD_HOST=127.0.0.1
 VOICEMOD_PORTS=59129,20000,39273
 
-FONTAWESOME_KIT_KEY=dein_fontawesome_kit_key
-USE_FONTAWESOME_KIT=False
 
 RECAPTCHA_PUBLIC_KEY=dein_recaptcha_public_key
 RECAPTCHA_PRIVATE_KEY=dein_recaptcha_private_key
