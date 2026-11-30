@@ -1,5 +1,7 @@
-{# reCAPTCHA v2 checkbox whose Google script loads only once someone uses the password form (focus in the form, or
-   the "Notfall-Login" fold opens). A plain visit of the login page sends nothing to Google. #}
+{% comment %}
+reCAPTCHA v2 checkbox whose Google script loads only once someone uses the password form (focus in the form, or
+the "Notfall-Login" fold opens). A plain visit of the login page sends nothing to Google.
+{% endcomment %}
 <div
     {% for name, value in widget.attrs.items %}{% if value is not False %} {{ name }}{% if value is not True %}="{{ value|stringformat:'s' }}"{% endif %}{% endif %}{% endfor %}
 >
