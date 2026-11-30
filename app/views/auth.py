@@ -36,13 +36,19 @@ from .security import create_security_event
 from ..totp_utils import generate_totp_secret, provisioning_uri, verify_totp
 
 
+class LazyReCaptchaV2Checkbox(ReCaptchaV2Checkbox):
+    """Loads Google's script only when the password form is used, so viewing the login page sends nothing to Google."""
+
+    template_name = "registration/recaptcha_lazy.html"
+
+
 class AccessLockedAuthenticationForm(AuthenticationForm):
     captcha = ReCaptchaField(
         label="",
         error_messages={
             "required": _("Bitte bestätige, dass du kein Roboter bist."),
         },
-        widget=ReCaptchaV2Checkbox(
+        widget=LazyReCaptchaV2Checkbox(
             attrs={
                 "data-size": "normal",
             }
