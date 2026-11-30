@@ -2975,16 +2975,17 @@ class StaticPageTests(BaseTestCase):
         self.assertContains(response, 'app/js/calculator.js')
 
 
-    @override_settings(FONTAWESOME_KIT_KEY="test-kit", USE_FONTAWESOME_KIT=False)
-    def test_base_template_uses_core_css_and_optimized_fontawesome_loader(self):
+    def test_base_template_uses_core_css_and_self_hosted_assets(self):
         response = self.client.get(reverse("profile_card_designer"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "app/css/core.css")
         self.assertNotContains(response, "app/css/profile_menu.css")
         self.assertNotContains(response, "app/css/contrast.css")
-        self.assertContains(response, "cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css")
-        self.assertNotContains(response, "kit.fontawesome.com")
+        self.assertContains(response, "app/vendor/fontawesome-6.5.0/css/all.min.css")
+        self.assertContains(response, "app/vendor/fonts/dm-sans.css")
+        for host in ("fonts.googleapis.com", "fonts.gstatic.com", "cdnjs.cloudflare.com", "kit.fontawesome.com"):
+            self.assertNotContains(response, host)
 
     def test_google_analytics_is_disabled_in_tests_by_default(self):
         response = self.client.get(reverse("about"))
@@ -3099,12 +3100,15 @@ class StaticPageTests(BaseTestCase):
         js = Path(settings.BASE_DIR) / "app" / "static" / "app" / "js" / "stream_deck.js"
         js_content = js.read_text(encoding="utf-8")
 
-        self.assertIn('OBS_WEBSOCKET_MODULE_URL = "https://cdn.jsdelivr.net/npm/obs-websocket-js@5.0.6/+esm"', js_content)
+        self.assertIn('new URL("../vendor/obs-websocket-js-5.0.6/obs-ws.min.js", import.meta.url)', js_content)
+        self.assertNotIn("cdn.jsdelivr.net", js_content)
+        vendor = Path(settings.BASE_DIR) / "app" / "static" / "app" / "vendor" / "obs-websocket-js-5.0.6" / "obs-ws.min.js"
+        self.assertTrue(vendor.read_text(encoding="utf-8").rstrip().endswith("export default OBSWebSocket;"))
         self.assertIn("function loadObsWebSocketClass()", js_content)
         self.assertIn("import(OBS_WEBSOCKET_MODULE_URL)", js_content)
         self.assertIn("warmObsWebSocketModule", js_content)
         self.assertIn('elements.connectBtn.addEventListener("pointerenter", warmObsWebSocketModule', js_content)
-        self.assertNotIn('import OBSWebSocket from "https://cdn.jsdelivr.net/npm/obs-websocket-js@5.0.6/+esm"', js_content)
+        self.assertNotIn("import OBSWebSocket from", js_content)
 
     def test_stream_deck_contains_voicemod_controls(self):
         response = self.client.get(reverse("stream-deck"))

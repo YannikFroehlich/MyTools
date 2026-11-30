@@ -1,4 +1,4 @@
-import OBSWebSocket from "https://cdn.jsdelivr.net/npm/obs-websocket-js@5.0.6/+esm";
+import OBSWebSocket from "../vendor/obs-websocket-js-5.0.6/obs-ws.min.js";
 
 const obs = new OBSWebSocket();
 const obsDashboardPage = document.querySelector(".obs-dashboard-page");
