@@ -369,7 +369,7 @@ class ProductionBackendGuardTests(SimpleTestCase):
         self.assertIn('USE_LOCAL_CACHE: "False"', compose)
         self.assertIn("condition: service_healthy", compose)
         self.assertIn("cap_drop:", compose)
-        self.assertIn("image: caddy:2.10-alpine", compose)
+        self.assertIn("image: caddy:2.11-alpine", compose)
         self.assertIn("USER mytools", dockerfile)
         self.assertIn("request_body", caddyfile)
         self.assertIn("max_size 110MB", caddyfile)
