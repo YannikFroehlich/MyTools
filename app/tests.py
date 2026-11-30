@@ -947,6 +947,7 @@ class AuthViewTests(BaseTestCase):
         # Google's script is only injected on use of the password form, never as a plain <script src>.
         self.assertNotContains(response, '<script src="https://www.google.com/recaptcha/api.js')
         self.assertContains(response, "/recaptcha/api.js")
+        self.assertNotContains(response, "A plain visit of the login page")  # template comment must not render
 
 
 
