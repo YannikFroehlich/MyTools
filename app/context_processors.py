@@ -80,11 +80,6 @@ def _access_control_buckets(access_settings, is_staff):
     return result
 
 
-def fontawesome_kit(request):
-    return {
-        "fontawesome_kit_key": settings.FONTAWESOME_KIT_KEY,
-        "use_fontawesome_kit": getattr(settings, "USE_FONTAWESOME_KIT", False),
-    }
 
 
 
