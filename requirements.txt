@@ -10,7 +10,7 @@ psycopg[binary]
 python-decouple==3.8
 python-dotenv==1.2.4
 rcssmin==1.3.0
-redis==7.1.0
+redis==8.2.0
 requests==2.34.2
 rjsmin==1.3.0
 spotipy==2.26.0
