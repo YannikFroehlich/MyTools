@@ -80,7 +80,7 @@ def _static_candidate_paths(relative_path):
     if static_root:
         candidates.append(os.path.join(static_root, relative_path))
 
-    found_paths = finders.find(relative_path, all=True) or []
+    found_paths = finders.find(relative_path, find_all=True) or []
     if isinstance(found_paths, str):
         found_paths = [found_paths]
     candidates.extend(found_paths)
