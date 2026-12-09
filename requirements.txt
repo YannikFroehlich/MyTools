@@ -27,4 +27,4 @@ channels-redis==4.3.0
 daphne==4.2.3
 django-recaptcha==4.1.0
 django-allauth[socialaccount]==65.23.1
-cryptography==50.0.2
+cryptography==51.0.1
