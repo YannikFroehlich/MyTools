@@ -3063,7 +3063,7 @@ class VacationPeriod(models.Model):
         ordering = ["-start_date", "-created_at"]
         constraints = [
             models.CheckConstraint(
-                check=models.Q(end_date__gte=models.F("start_date")),
+                condition=models.Q(end_date__gte=models.F("start_date")),
                 name="vacation_period_end_after_start",
             )
         ]
