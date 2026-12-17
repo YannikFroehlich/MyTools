@@ -17,9 +17,6 @@
         .lang select { appearance: none; border: 0; background: none; color: var(--yf-muted); font: 500 13px var(--yf-font); cursor: pointer; padding: 6px 4px; }
         .lang select:hover { color: var(--yf-text); }
     </style>
-    {% if google_analytics_enabled and google_analytics_id %}
-        {% include "app/includes/google_analytics.html" %}
-    {% endif %}
 </head>
 <body class="yf-page yf-auth">
     <header class="yf-top yf-rise" style="--i:0">
@@ -102,6 +99,6 @@
         {% endif %}
     </main>
 
-    <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate 'Alle Apps' %}</a><span>MyTools · {% translate 'Teil von' %} yfserver.de</span></footer>
+    <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate 'Alle Apps' %}</a><span>MyTools · {% translate 'Teil von' %} yfserver.de</span><span><a class="yf-link" href="https://yfserver.de/impressum/">{% if CURRENT_LANGUAGE|slice:":2" == "de" %}Impressum{% else %}Legal notice{% endif %}</a> · <a class="yf-link" href="{% url 'privacy' %}">{% if CURRENT_LANGUAGE|slice:":2" == "de" %}Datenschutz{% else %}Privacy{% endif %}</a></span></footer>
 </body>
 </html>

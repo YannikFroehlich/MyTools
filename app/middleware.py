@@ -156,6 +156,7 @@ class LoginRequiredMiddleware:
             "/accounts/",
             reverse("signup"),
             reverse("oidc_backchannel_logout"),
+            reverse("privacy"),
             "/i18n/",
             "/admin/",
             "/media-thumb/",
