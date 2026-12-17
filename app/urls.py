@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
 from .views.auth import two_factor_settings_view, two_factor_verify_view
 
@@ -294,6 +295,7 @@ urlpatterns = [
     path('', home, name='home'),
     path('home/', home, name='home'),
     path('about/', about, name='about'),
+    path('datenschutz/', TemplateView.as_view(template_name='app/privacy.html'), name='privacy'),
     path('favorites/', favorites_view, name='favorites'),
     path('favorites/<slug:tool_key>/toggle/', favorite_toggle_view, name='favorite_toggle'),
     path('api/search/', global_search_api, name='global_search_api'),

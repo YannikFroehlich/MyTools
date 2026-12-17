@@ -2991,39 +2991,31 @@ class StaticPageTests(BaseTestCase):
         response = self.client.get(reverse("about"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotContains(response, 'id="mytools-ga-script"')
-        self.assertNotContains(response, "app/js/google_analytics.js")
+        self.assertNotContains(response, "yf-analytics.js")
+        self.assertNotContains(response, "data-yf-consent")
 
     @override_settings(GOOGLE_ANALYTICS_ENABLED=True, GOOGLE_ANALYTICS_ID="G-TEST123456")
-    def test_google_analytics_loader_renders_when_enabled(self):
-        response = self.client.get(reverse("about"))
+    def test_google_analytics_sends_only_the_page_name(self):
+        response = self.client.get(reverse("public_profile", args=[self.user.pk]))
 
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'id="mytools-ga-script"')
-        self.assertContains(response, "app/css/google_analytics.css")
-        self.assertContains(response, "app/js/google_analytics.js")
-        self.assertContains(response, 'data-measurement-id="G-TEST123456"')
-        self.assertContains(response, "Analyse-Cookies erlauben?")
+        self.assertContains(response, "yfserver/yf-analytics.js")
+        self.assertContains(response, 'data-id="G-TEST123456"')
+        self.assertContains(response, 'data-path="/public_profile"')
+        self.assertContains(response, "data-yf-consent")
 
     @override_settings(GOOGLE_ANALYTICS_ENABLED=True, GOOGLE_ANALYTICS_ID="G-TEST123456")
-    def test_google_analytics_loader_renders_on_login_page_when_enabled(self):
-        response = self.client.get(reverse("login"))
+    def test_google_analytics_stays_off_pages_with_credentials(self):
+        for name in ("stream-deck", "obs-dashboard"):
+            self.assertNotContains(self.client.get(reverse(name)), "yf-analytics.js")
+        self.client.logout()
+        for name in ("login", "password_reset"):
+            self.assertNotContains(self.client.get(reverse(name)), "yf-analytics.js")
 
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'id="mytools-ga-script"')
-        self.assertContains(response, "app/js/google_analytics.js")
-        self.assertContains(response, 'data-measurement-id="G-TEST123456"')
-
-    def test_google_analytics_js_uses_consent_mode_before_loading_tag(self):
-        js = Path(settings.BASE_DIR) / "app" / "static" / "app" / "js" / "google_analytics.js"
-        js_content = js.read_text(encoding="utf-8")
-
-        self.assertIn("window.gtag('consent', 'default'", js_content)
-        self.assertIn("analytics_storage: 'denied'", js_content)
-        self.assertIn("ad_storage: 'denied'", js_content)
-        self.assertIn("mytools_google_analytics_consent_v1", js_content)
-        self.assertIn("https://www.googletagmanager.com/gtag/js?id=", js_content)
-        self.assertIn("window.gtag('consent', 'update'", js_content)
+    def test_privacy_page_is_public_in_both_languages(self):
+        self.client.logout()
+        self.assertContains(self.client.get(reverse("login")), reverse("privacy"))
+        self.assertContains(self.client.get(reverse("privacy"), HTTP_ACCEPT_LANGUAGE="de"), "Verantwortlich")
+        self.assertContains(self.client.get(reverse("privacy"), HTTP_ACCEPT_LANGUAGE="en"), "Controller")
 
     def test_core_css_uses_correct_relative_icon_paths(self):
         css = Path(settings.BASE_DIR) / "app" / "static" / "app" / "css" / "core.css"

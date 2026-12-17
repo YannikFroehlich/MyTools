@@ -1,0 +1,129 @@
+{% extends "app/base.html" %}
+
+{# Public privacy policy. Keep both languages in step with what the app really does. The postal address stays only on yfserver.de/impressum/ (this repo is public). #}
+{% block title %}{% if LANGUAGE_CODE|slice:":2" == "de" %}Datenschutz{% else %}Privacy{% endif %} • MyTools{% endblock %}
+
+{% block extra_css %}
+    <style>
+        .privacy-page { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; color: var(--theme-text); text-align: left; line-height: 1.7; overflow-wrap: break-word; }
+        .privacy-page h1 { font-size: 2rem; margin: 0 0 16px; }
+        .privacy-page h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+        .privacy-page p, .privacy-page li { margin: 0 0 12px; }
+        .privacy-page ul { padding-left: 22px; }
+        .privacy-page a { color: inherit; text-decoration: underline; }
+    </style>
+{% endblock %}
+
+{% block content %}
+<article class="privacy-page">
+{% if LANGUAGE_CODE|slice:":2" == "de" %}
+    <h1>Datenschutz</h1>
+    <p>Diese Erklärung gilt für MyTools unter mytools.yfserver.de.</p>
+
+    <h2>Verantwortlich</h2>
+    <p>Yannik Fröhlich, E-Mail: <a href="mailto:kontakt@yfserver.de">kontakt@yfserver.de</a>. Die Anschrift steht im <a href="https://yfserver.de/impressum/">Impressum</a>.</p>
+
+    <h2>Aufruf und Betrieb</h2>
+    <p>MyTools läuft auf meinem eigenen Server in Deutschland. Der Aufruf geht über Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Dabei werden technisch notwendige Daten verarbeitet: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser und Betriebssystem. Mein Server schreibt diese Daten in Protokolle, die begrenzt groß sind und laufend überschrieben werden.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an einem sicheren und stabilen Betrieb. Cloudflare verarbeitet die Daten in meinem Auftrag (Art. 28 DSGVO). Dabei können Daten in die USA übertragen werden. Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO) und nutzt ersatzweise die Standardvertragsklauseln der EU (Art. 46 DSGVO). Mehr dazu in der <a href="https://www.cloudflare.com/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
+
+    <h2>Konto und Anmeldung</h2>
+    <p>Die Anmeldung läuft über meinen Anmeldedienst auth.yfserver.de. MyTools erhält von dort Benutzername, Name und E-Mail-Adresse. Wer sich dort mit einem Google-Konto anmeldet, übermittelt diese Daten über Google. Der Notfall-Login für Administratoren lädt bei Benutzung Google reCAPTCHA.</p>
+    <p>Zum Schutz des Kontos speichert MyTools An- und Abmeldungen mit Zeitpunkt, IP-Adresse und Browser. Diese Einträge sind im Sicherheitsbereich sichtbar und bleiben, solange das Konto besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse an der Sicherheit der Konten.</p>
+
+    <h2>Inhalte in MyTools</h2>
+    <p>MyTools speichert, was Nutzer dort eingeben oder hochladen, zum Beispiel Profil, Freunde, Chats, Notizen, Dateien, Widgets, Einkaufslisten, Budget, Urlaubsplanung und Spielstände. Dazu kommt, wann jemand zuletzt online war. Chats, geteilte Dateien und öffentliche Profilangaben sehen auch die Personen, mit denen sie geteilt sind. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, die Bereitstellung des Dienstes.</p>
+    <p>Die Daten bleiben gespeichert, bis sie gelöscht werden oder das Konto gelöscht wird. Der Papierkorb bewahrt Einträge 30 Tage auf. In Sicherungen können gelöschte Daten noch enthalten sein, bis neuere Sicherungen sie ersetzen. Für die Löschung des Kontos genügt eine E-Mail.</p>
+
+    <h2>Externe Dienste einzelner Werkzeuge</h2>
+    <p>Diese Dienste werden nur angesprochen, wenn das jeweilige Werkzeug benutzt wird. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO.</p>
+    <p>Mein Server fragt an, der Dienst sieht die IP-Adresse des Nutzers nicht:</p>
+    <ul>
+        <li>Wetter: OpenWeather erhält den gewählten Ort.</li>
+        <li>Tankstellen: Tankerkönig erhält die Koordinaten der Suche.</li>
+        <li>Songsuche: Genius erhält den Suchtext.</li>
+        <li>Einkaufsliste: Open Food Facts erhält den gescannten Barcode.</li>
+    </ul>
+    <p>Der Browser fragt direkt an, der Dienst erhält dabei auch die IP-Adresse:</p>
+    <ul>
+        <li>Ortssuche für Tankstellen: OpenStreetMap (Nominatim) erhält den eingegebenen Ort.</li>
+        <li>Tipptest: DummyJSON liefert die Texte, MyMemory übersetzt sie.</li>
+        <li>Bilder zu Produkten und Songs: Open Food Facts und Genius.</li>
+        <li>Stream Deck: Spotify, wenn der Nutzer sein Konto verbindet.</li>
+    </ul>
+    <p>Den Gerätestandort nutzt MyTools nur für die Tankstellensuche und nur, wenn der Browser ihn freigibt.</p>
+
+    <h2>Cookies und Speicher im Browser</h2>
+    <p>Notwendig sind die Cookies „sessionid“ (Anmeldung), „csrftoken“ (Schutz von Formularen) und „django_language“ (gewählte Sprache). Cloudflare führt zum Schutz vor automatisierten Zugriffen ein kurzes Prüfskript aus und kann dessen Ergebnis im Cookie „cf_clearance“ speichern. Design, Spielstände und Einstellungen liegen im Local Storage des Browsers, ebenso Zugänge zu OBS, Voicemod und Spotify, wenn der Nutzer sie im OBS-Dashboard oder Stream Deck speichert.</p>
+    <p>Die Antwort auf die Frage nach der Statistik steht 180 Tage lang im Cookie „yf-consent“. Rechtsgrundlage für alle diese Einträge ist § 25 Abs. 2 Nr. 2 TDDDG.</p>
+
+    <h2>Google Analytics</h2>
+    <p>Nur mit Einwilligung nutzt MyTools Google Analytics der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Vorher wird nichts von Google Analytics geladen. Ich sehe damit, welche Bereiche wie oft benutzt werden, und kann MyTools verbessern. Auf den Seiten für Anmeldung, Passwort und Zwei-Faktor-Prüfung wird Google Analytics nie geladen.</p>
+    <p>Verarbeitet werden der allgemeine Name des aufgerufenen Bereichs (zum Beispiel „chat“), Zeitpunkt und Dauer, Klicks und Scrollen, Browser, Gerät und Sprache sowie der ungefähre Standort. Als Seitenadresse und Seitentitel übermittelt MyTools nur diesen allgemeinen Namen. Den Standort leitet Google aus der IP-Adresse ab, speichert sie nach eigenen Angaben aber nicht. Google setzt die Cookies „_ga“ und „_ga_…“ mit einer zufälligen Kennung, sie laufen nach 180 Tagen ab. Werbefunktionen sind abgeschaltet. Nutzungsdaten löscht Google nach 2 Monaten.</p>
+    <p>Google verarbeitet die Daten in meinem Auftrag. Dabei können Daten an die Google LLC in die USA gelangen, die nach dem EU-US Data Privacy Framework zertifiziert ist (Art. 45 DSGVO). Mehr dazu in der <a href="https://policies.google.com/privacy?hl=de">Datenschutzerklärung von Google</a>.</p>
+    <p>Rechtsgrundlage ist die Einwilligung nach § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO. Sie ist freiwillig und gilt für alle yfserver.de-Seiten, die diesen Hinweis zeigen. Sie lässt sich jederzeit für die Zukunft widerrufen: in der Fußzeile „Cookie-Einstellungen“ öffnen und „Ablehnen“ wählen. Dabei werden die Cookies von Google Analytics gelöscht.</p>
+
+    <h2>Kontakt per E-Mail</h2>
+    <p>E-Mails an mich und von MyTools laufen über die STRATO GmbH in Deutschland. Ich nutze die Angaben nur für die Antwort und lösche sie, sobald sie nicht mehr gebraucht werden und keine gesetzliche Pflicht zur Aufbewahrung besteht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+
+    <h2>Rechte</h2>
+    <p>Betroffene haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 20 DSGVO).</p>
+    <p><strong>Widerspruch:</strong> Gegen eine Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO kann jederzeit aus Gründen der besonderen Situation Widerspruch eingelegt werden (Art. 21 DSGVO). Eine E-Mail genügt.</p>
+    <p>Außerdem besteht ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel am eigenen Wohnort (Art. 77 DSGVO).</p>
+{% else %}
+    <h1>Privacy</h1>
+    <p>This policy covers MyTools at mytools.yfserver.de. The German version is authoritative.</p>
+
+    <h2>Controller</h2>
+    <p>Yannik Fröhlich, email: <a href="mailto:kontakt@yfserver.de">kontakt@yfserver.de</a>. The postal address is in the <a href="https://yfserver.de/impressum/">legal notice</a>.</p>
+
+    <h2>Access and operation</h2>
+    <p>MyTools runs on my own server in Germany. Requests go through Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). This processes data that is technically necessary: IP address, time, requested address, browser and operating system. My server writes this data to logs that are limited in size and continuously overwritten.</p>
+    <p>The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in secure and stable operation. Cloudflare processes the data on my behalf (Art. 28 GDPR). Data may be transferred to the USA. Cloudflare is certified under the EU-US Data Privacy Framework (Art. 45 GDPR) and falls back on the EU standard contractual clauses (Art. 46 GDPR). See <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a> for more.</p>
+
+    <h2>Account and sign-in</h2>
+    <p>You sign in through my login service auth.yfserver.de. MyTools receives your username, name and email address from it. If you sign in there with a Google account, this data comes from Google. The emergency login for administrators loads Google reCAPTCHA when it is used.</p>
+    <p>To protect your account, MyTools stores sign-ins and sign-outs with time, IP address and browser. You can see these entries in the security area. They are kept as long as the account exists. The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in account security.</p>
+
+    <h2>Content in MyTools</h2>
+    <p>MyTools stores what you enter or upload there, for example your profile, friends, chats, notes, files, widgets, shopping lists, budget, vacation plans and game saves. It also stores when you were last online. Chats, shared files and public profile details are visible to the people they are shared with. The legal basis is Art. 6(1)(b) GDPR, providing the service.</p>
+    <p>The data is kept until you delete it or the account is deleted. The trash keeps entries for 30 days. Backups may still contain deleted data until newer backups replace them. To have your account deleted, an email is enough.</p>
+
+    <h2>External services of individual tools</h2>
+    <p>These services are contacted only when you use the tool in question. The legal basis is Art. 6(1)(b) GDPR.</p>
+    <p>My server sends the request, so the service does not see your IP address:</p>
+    <ul>
+        <li>Weather: OpenWeather receives the selected place.</li>
+        <li>Fuel stations: Tankerkönig receives the coordinates of the search.</li>
+        <li>Song search: Genius receives the search text.</li>
+        <li>Shopping list: Open Food Facts receives the scanned barcode.</li>
+    </ul>
+    <p>Your browser sends the request directly, so the service also receives your IP address:</p>
+    <ul>
+        <li>Place search for fuel stations: OpenStreetMap (Nominatim) receives the place you enter.</li>
+        <li>Typing test: DummyJSON provides the texts, MyMemory translates them.</li>
+        <li>Product and song images: Open Food Facts and Genius.</li>
+        <li>Stream Deck: Spotify, if you connect your account.</li>
+    </ul>
+    <p>MyTools uses your device location only for the fuel station search and only if your browser allows it.</p>
+
+    <h2>Cookies and browser storage</h2>
+    <p>The cookies “sessionid” (sign-in), “csrftoken” (form protection) and “django_language” (selected language) are necessary. To protect against automated access, Cloudflare runs a short check script and may store the result in the cookie “cf_clearance”. Theme, game saves and settings are kept in your browser's local storage, as are credentials for OBS, Voicemod and Spotify if you save them in the OBS dashboard or Stream Deck.</p>
+    <p>Your answer to the statistics question is stored for 180 days in the cookie “yf-consent”. The legal basis for all these entries is section 25(2) no. 2 TDDDG.</p>
+
+    <h2>Google Analytics</h2>
+    <p>Only with your consent, MyTools uses Google Analytics by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Nothing is loaded from Google Analytics before that. It shows me which areas are used how often, so I can improve MyTools. Google Analytics is never loaded on the sign-in, password and two-factor pages.</p>
+    <p>The data processed is: the general name of the area you open (for example “chat”), time and duration, clicks and scrolling, browser, device and language, and your approximate location. MyTools sends only this general name as page address and page title. Google derives the location from your IP address but, according to Google, does not store the address. Google sets the cookies “_ga” and “_ga_…” with a random identifier; they expire after 180 days. Advertising features are turned off. Google deletes usage data after 2 months.</p>
+    <p>Google processes the data on my behalf. Data may reach Google LLC in the USA, which is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). See <a href="https://policies.google.com/privacy?hl=en">Google's privacy policy</a> for more.</p>
+    <p>The legal basis is your consent under section 25(1) TDDDG and Art. 6(1)(a) GDPR. It is voluntary and applies to all yfserver.de sites that show this notice. You can withdraw it at any time for the future: open “Cookie settings” in the footer and choose “Decline”. This deletes the Google Analytics cookies.</p>
+
+    <h2>Contact by email</h2>
+    <p>Emails to me and from MyTools are handled by STRATO GmbH in Germany. I use the details only to reply and delete them once they are no longer needed and no legal retention duty applies. The legal basis is Art. 6(1)(f) GDPR.</p>
+
+    <h2>Your rights</h2>
+    <p>You have the right to access, rectification, erasure, restriction of processing and data portability (Art. 15 to 20 GDPR).</p>
+    <p><strong>Objection:</strong> You can object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR). An email is enough.</p>
+    <p>You also have the right to complain to a data protection authority, for example where you live (Art. 77 GDPR).</p>
+{% endif %}
+</article>
+{% endblock %}
