@@ -2081,6 +2081,27 @@ main {
     text-align: right;
 }
 
+.footer-meta a,
+.footer-meta button {
+    padding: 0.35rem 0.2rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Shown by google_analytics.css, so pages without analytics have no dead button. */
+.footer-meta [data-yf-consent] {
+    display: none;
+}
+
+.footer-meta a:hover,
+.footer-meta button:hover {
+    text-decoration: underline;
+}
+
 .footer-dot {
     width: 5px;
     height: 5px;

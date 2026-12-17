@@ -1,4 +1,5 @@
-.ga-consent-banner {
+/* Consent banner of static/yfserver/yf-analytics.js in the MyTools look. Both buttons look the same on purpose. */
+.yf-consent {
     position: fixed;
     right: max(18px, env(safe-area-inset-right));
     bottom: max(18px, env(safe-area-inset-bottom));
@@ -7,115 +8,68 @@
     padding: 18px;
     border: 1px solid rgba(148, 163, 184, 0.26);
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.96);
+    background: #ffffff;
     box-shadow: 0 22px 60px rgba(15, 23, 42, 0.22);
-    backdrop-filter: blur(18px);
-    color: #182235;
+    color: #111827;
     text-align: left;
 }
 
-.ga-consent-banner[hidden] {
-    display: none;
-}
-
-.ga-consent-banner__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #0f766e;
-}
-
-.ga-consent-banner__title {
-    margin: 0 0 8px;
-    font-size: 1.08rem;
-    font-weight: 900;
-    color: #111827;
-}
-
-.ga-consent-banner__message {
-    margin: 0;
+.yf-consent p {
+    margin: 8px 0 16px;
     font-size: 0.94rem;
     line-height: 1.55;
-    color: #5f6f8a;
+    color: #4b5b75;
 }
 
-.ga-consent-banner__actions {
-    display: flex;
-    flex-wrap: wrap;
+.yf-consent a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.yf-consent div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-top: 16px;
 }
 
-.ga-consent-banner__button {
-    appearance: none;
+.yf-consent button {
+    padding: 11px 16px;
     border: 0;
     border-radius: 999px;
-    padding: 11px 16px;
+    background: #e2e8f0;
+    color: #1e293b;
     font: inherit;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
 }
 
-.ga-consent-banner__button:hover {
-    transform: translateY(-1px);
+.yf-consent button:hover {
+    background: #cbd5e1;
 }
 
-.ga-consent-banner__button:focus-visible {
-    outline: 3px solid rgba(20, 184, 166, 0.35);
+.yf-consent button:focus-visible {
+    outline: 3px solid #0f766e;
     outline-offset: 2px;
 }
 
-.ga-consent-banner__button--accept {
-    color: #ffffff;
-    background: linear-gradient(135deg, #0f766e, #4f46e5);
-    box-shadow: 0 12px 28px rgba(20, 184, 166, 0.28);
-}
-
-.ga-consent-banner__button--decline {
-    color: #334155;
-    background: rgba(226, 232, 240, 0.86);
-}
-
-.dark-mode .ga-consent-banner {
-    border-color: rgba(148, 163, 184, 0.22);
-    background: rgba(15, 23, 42, 0.96);
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
-    color: #e5e7eb;
-}
-
-.dark-mode .ga-consent-banner__title {
+.dark-mode .yf-consent {
+    background: #0f172a;
     color: #f8fafc;
 }
 
-.dark-mode .ga-consent-banner__message {
+.dark-mode .yf-consent p {
     color: #cbd5e1;
 }
 
-.dark-mode .ga-consent-banner__button--decline {
-    color: #e5e7eb;
-    background: rgba(51, 65, 85, 0.92);
+.dark-mode .yf-consent button {
+    background: #334155;
+    color: #f8fafc;
 }
 
-@media (max-width: 560px) {
-    .ga-consent-banner {
-        right: max(12px, env(safe-area-inset-right));
-        bottom: max(12px, env(safe-area-inset-bottom));
-        width: min(100vw - 24px, 420px);
-        padding: 16px;
-        border-radius: 20px;
-    }
+.dark-mode .yf-consent button:hover {
+    background: #475569;
+}
 
-    .ga-consent-banner__actions {
-        flex-direction: column;
-    }
-
-    .ga-consent-banner__button {
-        width: 100%;
-    }
+.footer-meta [data-yf-consent] {
+    display: inline-block;
 }

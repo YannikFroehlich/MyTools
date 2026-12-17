@@ -26,9 +26,11 @@
         <link rel="icon" type="image/x-icon" href="{% static 'app/icons/cloud-solid.png' %}">
     {% endblock %}
 
-    {% if google_analytics_enabled and google_analytics_id %}
-        {% include "app/includes/google_analytics.html" %}
-    {% endif %}
+    {# Only signed-in pages load this, not login, password or 2FA pages. data-path keeps names, codes and tokens in URLs and titles from Google. #}
+    {% block analytics %}{% if google_analytics_enabled and google_analytics_id %}
+        <link rel="stylesheet" href="{% versioned_static 'app/css/google_analytics.css' %}">
+        <script src="{% versioned_static 'yfserver/yf-analytics.js' %}" data-id="{{ google_analytics_id }}" data-privacy="{% url 'privacy' %}" data-path="/{{ request.resolver_match.url_name|default:'' }}" defer></script>
+    {% endif %}{% endblock %}
 
     {% block extra_css %}{% endblock %}
     <link rel="stylesheet" href="{% versioned_static 'app/css/tool_pages.css' %}">
@@ -1141,6 +1143,11 @@
             </div>
 
             <div class="footer-meta">
+                <a href="https://yfserver.de/impressum/">{% if LANGUAGE_CODE|slice:":2" == "de" %}Impressum{% else %}Legal notice{% endif %}</a>
+                <a href="{% url 'privacy' %}">{% if LANGUAGE_CODE|slice:":2" == "de" %}Datenschutz{% else %}Privacy{% endif %}</a>
+                {% if google_analytics_enabled and google_analytics_id %}
+                    <button type="button" data-yf-consent>{% if LANGUAGE_CODE|slice:":2" == "de" %}Cookie-Einstellungen{% else %}Cookie settings{% endif %}</button>
+                {% endif %}
                 <span>&copy; 2026 MyTools</span>
             </div>
         </div>
