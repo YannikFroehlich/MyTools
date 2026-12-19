@@ -17,6 +17,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import make_password
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.db.models.signals import pre_save
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse, resolve
@@ -2806,6 +2807,20 @@ class TrashTests(BaseTestCase):
         self.assertEqual(deleted_count, 1)
         self.assertFalse(Note.all_objects.filter(id=old_note.id).exists())
         self.assertTrue(Note.all_objects.filter(id=recent_note.id).exists())
+
+    def test_purge_command_deletes_security_events_after_180_days(self):
+        old, recent = (
+            SecurityEvent.objects.create(user=self.user, event_type=SecurityEvent.EVENT_LOGIN_SUCCESS)
+            for _ in range(2)
+        )
+        SecurityEvent.objects.filter(id=old.id).update(created_at=timezone.now() - timedelta(days=181))
+        SecurityEvent.objects.filter(id=recent.id).update(created_at=timezone.now() - timedelta(days=179))
+
+        call_command("purge_trash", dry_run=True)
+        self.assertEqual(SecurityEvent.objects.count(), 2)
+        call_command("purge_trash")
+
+        self.assertEqual(list(SecurityEvent.objects.all()), [recent])
 
     def test_users_cannot_view_or_restore_other_users_trash(self):
         other_user = get_user_model().objects.create_user(username="trash-other", password="testpass-123")
