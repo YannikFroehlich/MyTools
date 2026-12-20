@@ -30,3 +30,25 @@ class TitleSuffixTests(TestCase):
                     self.assertEqual(title, title.strip())
                 if "<title>" in text and "{% block title %}" not in text:
                     self.assertIn("{{ title_suffix }}</title>", text)
+
+    def test_dev_instance_uses_the_dev_badge_and_icons(self):
+        manifest = self.client.get(reverse("pwa_manifest")).json()
+        self.assertEqual(manifest["name"], "MyTools")
+        self.assertTrue(all("/icons/dev/" not in icon["src"] for icon in manifest["icons"]))
+        login = self.client.get(reverse("login"))
+        self.assertNotContains(login, "data-yf-env")
+        self.assertNotContains(login, "/icons/dev/")
+
+        with override_settings(TITLE_SUFFIX="-dev"):
+            manifest = self.client.get(reverse("pwa_manifest")).json()
+            self.assertEqual(manifest["name"], "MyTools-Dev")
+            for icon in [*manifest["icons"], *[i for s in manifest["shortcuts"] for i in s["icons"]]]:
+                self.assertIn("/static/app/icons/dev/", icon["src"])
+                self.assertTrue(
+                    Path(settings.BASE_DIR, "app", "static", icon["src"].split("/static/", 1)[1]).exists()
+                )
+            login = self.client.get(reverse("login"))
+            self.assertContains(login, 'data-yf-env="dev"')
+            self.assertContains(login, 'href="/static/app/icons/dev/cloud-solid.png"')
+            self.assertContains(self.client.get(reverse("offline")), 'data-yf-env="dev"')
+            self.assertContains(self.client.get(reverse("pwa_service_worker")), "/static/app/icons/dev/pwa-icon-192.png")

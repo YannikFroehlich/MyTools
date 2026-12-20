@@ -1,5 +1,6 @@
 import json
 
+from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -8,6 +9,7 @@ from django.utils import translation
 from django.utils.translation import gettext as _, pgettext
 
 from ..models import SiteAccessSettings
+from ..templatetags.static_versioning import app_icon_url
 
 
 PWA_THEME_COLOR = "#1a56d6"
@@ -37,7 +39,7 @@ def pwa_manifest_view(request):
             "short_name": pgettext("PWA manifest shortcut", "Start"),
             "description": pgettext("PWA manifest shortcut", "Dashboard öffnen"),
             "url": reverse("home"),
-            "icons": [{"src": static("app/icons/pwa-icon-192.png"), "sizes": "192x192"}],
+            "icons": [{"src": app_icon_url("pwa-icon-192.png"), "sizes": "192x192"}],
         },
     ]
     if _mobile_pwa_tool_enabled(access_settings, "notes"):
@@ -46,7 +48,7 @@ def pwa_manifest_view(request):
             "short_name": pgettext("PWA manifest shortcut", "Notizen"),
             "description": pgettext("PWA manifest shortcut", "Notizen öffnen"),
             "url": reverse("notes"),
-            "icons": [{"src": static("app/icons/pwa-icon-192.png"), "sizes": "192x192"}],
+            "icons": [{"src": app_icon_url("pwa-icon-192.png"), "sizes": "192x192"}],
         })
     if _mobile_pwa_tool_enabled(access_settings, "chat"):
         shortcuts.append({
@@ -54,11 +56,12 @@ def pwa_manifest_view(request):
             "short_name": pgettext("PWA manifest shortcut", "Chat"),
             "description": pgettext("PWA manifest shortcut", "Chats öffnen"),
             "url": reverse("chat"),
-            "icons": [{"src": static("app/icons/pwa-icon-192.png"), "sizes": "192x192"}],
+            "icons": [{"src": app_icon_url("pwa-icon-192.png"), "sizes": "192x192"}],
         })
     manifest = {
-        "name": "MyTools",
-        "short_name": "MyTools",
+        # The dev instance installs as its own "MyTools-Dev" app next to "MyTools".
+        "name": "MyTools-Dev" if settings.TITLE_SUFFIX else "MyTools",
+        "short_name": "MyTools-Dev" if settings.TITLE_SUFFIX else "MyTools",
         "description": _("Private Tools, Widgets und Spiele in einer installierbaren Web-App."),
         "id": reverse("home"),
         "start_url": reverse("home"),
@@ -72,25 +75,25 @@ def pwa_manifest_view(request):
         "lang": _manifest_language(),
         "icons": [
             {
-                "src": static("app/icons/pwa-icon-192.png"),
+                "src": app_icon_url("pwa-icon-192.png"),
                 "sizes": "192x192",
                 "type": "image/png",
                 "purpose": "any",
             },
             {
-                "src": static("app/icons/pwa-icon-512.png"),
+                "src": app_icon_url("pwa-icon-512.png"),
                 "sizes": "512x512",
                 "type": "image/png",
                 "purpose": "any",
             },
             {
-                "src": static("app/icons/pwa-maskable-192.png"),
+                "src": app_icon_url("pwa-maskable-192.png"),
                 "sizes": "192x192",
                 "type": "image/png",
                 "purpose": "maskable",
             },
             {
-                "src": static("app/icons/pwa-maskable-512.png"),
+                "src": app_icon_url("pwa-maskable-512.png"),
                 "sizes": "512x512",
                 "type": "image/png",
                 "purpose": "maskable",
@@ -113,12 +116,12 @@ def pwa_service_worker_view(request):
         reverse("offline"),
         static("app/css/core.css"),
         static("app/js/base.js"),
-        static("app/icons/cloud-solid.png"),
-        static("app/icons/pwa-icon-180.png"),
-        static("app/icons/pwa-icon-192.png"),
-        static("app/icons/pwa-icon-512.png"),
-        static("app/icons/pwa-maskable-192.png"),
-        static("app/icons/pwa-maskable-512.png"),
+        app_icon_url("cloud-solid.png"),
+        app_icon_url("pwa-icon-180.png"),
+        app_icon_url("pwa-icon-192.png"),
+        app_icon_url("pwa-icon-512.png"),
+        app_icon_url("pwa-maskable-192.png"),
+        app_icon_url("pwa-maskable-512.png"),
     ]
     if shopping_offline_enabled:
         precache_urls.extend([
