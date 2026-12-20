@@ -1,12 +1,12 @@
 {% load static i18n static_versioning %}<!DOCTYPE html>
 {# Login page in the shared yfserver design v2 (static/yfserver/, source: yfserver-infra/design). #}
-<html lang="{{ LANGUAGE_CODE|default:'de' }}">
+<html lang="{{ LANGUAGE_CODE|default:'de' }}"{% if title_suffix %} data-yf-env="dev"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>{% translate 'Login' %} • MyTools{{ title_suffix }}</title>
-    <link rel="icon" href="{% static 'app/icons/cloud-solid.png' %}">
-    <link rel="apple-touch-icon" href="{% static 'app/icons/pwa-icon-180.png' %}">
+    <link rel="icon" href="{% app_icon 'cloud-solid.png' %}">
+    <link rel="apple-touch-icon" href="{% app_icon 'pwa-icon-180.png' %}">
     <link rel="preload" href="{% static 'yfserver/fonts/geist-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{% versioned_static 'yfserver/yfserver.css' %}">
     <script src="{% versioned_static 'yfserver/yfserver.js' %}"></script>
@@ -38,7 +38,7 @@
     </header>
 
     <main class="yf-auth-box" aria-labelledby="login-title">
-        <div class="yf-auth-icon yf-rise" style="--i:1"><img src="{% static 'app/icons/pwa-icon-192.png' %}" alt=""></div>
+        <div class="yf-auth-icon yf-rise" style="--i:1"><img src="{% app_icon 'pwa-icon-192.png' %}" alt=""></div>
         <h1 id="login-title" class="yf-rise" style="--i:2">{% translate 'Login' %}</h1>
         <p class="yf-sub yf-rise" style="--i:3">{% translate 'Melde dich an, um deine Tools zu nutzen.' %}</p>
 
