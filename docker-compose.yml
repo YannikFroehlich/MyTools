@@ -13,9 +13,12 @@ services:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-mytools}"]
-      interval: 10s
+      # Every check is a process start in containerd; 60 s in operation, 2 s while starting (YFSRV-33).
+      interval: 60s
       timeout: 5s
-      retries: 5
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
     networks:
       - mytools_network
 
@@ -27,9 +30,11 @@ services:
       - redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
+      interval: 60s
       timeout: 5s
-      retries: 5
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
     networks:
       - mytools_network
 
@@ -62,10 +67,11 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/', timeout=5)"]
-      interval: 30s
+      interval: 60s
       timeout: 5s
-      retries: 5
-      start_period: 60s
+      retries: 3
+      start_period: 120s
+      start_interval: 5s
     cap_drop:
       - ALL
     security_opt:
