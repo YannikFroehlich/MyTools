@@ -4,17 +4,17 @@
 {% load media_performance %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:'de' }}" data-current-tool-device="{{ current_tool_device_target|default:'both' }}">
+<html lang="{{ LANGUAGE_CODE|default:'de' }}" data-current-tool-device="{{ current_tool_device_target|default:'both' }}"{% if title_suffix %} data-yf-env="dev"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#1a56d6">
-    <meta name="application-name" content="MyTools">
-    <meta name="apple-mobile-web-app-title" content="MyTools">
+    <meta name="application-name" content="MyTools{% if title_suffix %}-Dev{% endif %}">
+    <meta name="apple-mobile-web-app-title" content="MyTools{% if title_suffix %}-Dev{% endif %}">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <link rel="manifest" href="{% url 'pwa_manifest' %}">
-    <link rel="apple-touch-icon" href="{% static 'app/icons/pwa-icon-180.png' %}">
+    <link rel="apple-touch-icon" href="{% app_icon 'pwa-icon-180.png' %}">
     <title>{% block title %}MyTools{% endblock %}{{ title_suffix }}</title>
 
     <link rel="stylesheet" href="{% versioned_static 'app/css/core.css' %}">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="{% versioned_static 'app/vendor/fonts/dm-sans.css' %}">
 
     {% block favicon %}
-        <link rel="icon" type="image/x-icon" href="{% static 'app/icons/cloud-solid.png' %}">
+        <link rel="icon" type="image/x-icon" href="{% app_icon 'cloud-solid.png' %}">
     {% endblock %}
 
     {# Only signed-in pages load this, not login, password or 2FA pages. data-path keeps names, codes and tokens in URLs and titles from Google. #}

@@ -1,14 +1,14 @@
-{% load static %}
+{% load static static_versioning %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE|default:'de' }}">
+<html lang="{{ LANGUAGE_CODE|default:'de' }}"{% if title_suffix %} data-yf-env="dev"{% endif %}>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#1a56d6">
     <title>{% translate 'Offline • MyTools' %}{{ title_suffix }}</title>
-    <link rel="icon" type="image/png" href="{% static 'app/icons/pwa-icon-192.png' %}">
+    <link rel="icon" type="image/png" href="{% app_icon 'pwa-icon-192.png' %}">
     <style>
         *, *::before, *::after { box-sizing: border-box; }
         html { min-height: 100%; background: #dce5f5; }

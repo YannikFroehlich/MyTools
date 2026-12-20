@@ -3,6 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from django import template
+from django.conf import settings
 from django.contrib.staticfiles import finders
 from django.templatetags.static import static
 
@@ -56,3 +57,14 @@ def static_version(*paths):
         digest.update(path.encode("utf-8"))
         digest.update(_static_digest(path).encode("ascii"))
     return digest.hexdigest()[:12]
+
+
+def app_icon_url(name):
+    """URL of an app icon (favicon, touch or manifest icon): on the dev instance (TITLE_SUFFIX set)
+    the copy with the "DEV" badge, built by yfserver-infra's design/make-dev-icons.py."""
+    return static(f"app/icons/{'dev/' if settings.TITLE_SUFFIX else ''}{name}")
+
+
+@register.simple_tag
+def app_icon(name):
+    return app_icon_url(name)
