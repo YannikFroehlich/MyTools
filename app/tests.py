@@ -866,6 +866,13 @@ class CaddyPerformanceConfigTests(SimpleTestCase):
         self.assertIn('Cache-Control "public, max-age=86400', caddyfile)
         self.assertIn('X-Content-Type-Options "nosniff"', caddyfile)
 
+    def test_caddyfile_passes_the_real_visitor_address(self):
+        caddyfile = (settings.BASE_DIR / "Caddyfile").read_text(encoding="utf-8")
+
+        self.assertIn("client_ip_headers CF-Connecting-IP", caddyfile)
+        self.assertEqual(caddyfile.count("header_up X-Forwarded-For {client_ip}"), 2)
+        self.assertNotIn("{remote_host}", caddyfile)
+
 
 class RateLimitTests(SimpleTestCase):
     def setUp(self):
@@ -888,6 +895,29 @@ class RateLimitTests(SimpleTestCase):
 
         self.assertFalse(limited.allowed)
         self.assertGreater(limited.retry_after, 0)
+
+    def _login_allowed(self, ip, username):
+        from app.rate_limits import RateLimitRule, check_rate_limit
+
+        request = self.factory.post("/accounts/login/", {"username": username}, HTTP_X_FORWARDED_FOR=ip)
+        return check_rate_limit(request, RateLimitRule("auth-login", 2, 3600, frozenset({"POST"}))).allowed
+
+    def test_login_limit_blocks_one_visitor_not_everyone(self):
+        for name in ("a", "b"):
+            self.assertTrue(self._login_allowed("198.51.100.1", name))
+        self.assertFalse(self._login_allowed("198.51.100.1", "c"))
+        self.assertTrue(self._login_allowed("198.51.100.2", "d"))
+
+    def test_login_limit_counts_an_ipv6_network_as_one_visitor(self):
+        for suffix in ("1", "2"):
+            self.assertTrue(self._login_allowed(f"2001:db8:0:1::{suffix}", suffix))
+        self.assertFalse(self._login_allowed("2001:db8:0:1::3", "x"))
+        self.assertTrue(self._login_allowed("2001:db8:0:2::1", "y"))
+
+    def test_login_limit_counts_one_account_across_addresses(self):
+        self.assertTrue(self._login_allowed("198.51.100.1", "Admin"))
+        self.assertTrue(self._login_allowed("198.51.100.2", "admin "))
+        self.assertFalse(self._login_allowed("198.51.100.3", "admin"))
 
     def test_rule_mapping_covers_high_risk_endpoints(self):
         from app.rate_limits import rule_for_request

@@ -1,4 +1,5 @@
 import hashlib
+import ipaddress
 import time
 from dataclasses import dataclass
 
@@ -59,21 +60,31 @@ def _client_identity(request):
     if getattr(user, "is_authenticated", False):
         return f"user:{user.pk}"
 
-    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded_for:
-        return f"ip:{forwarded_for.split(',', 1)[0].strip()}"
-
-    return f"ip:{request.META.get('REMOTE_ADDR', 'unknown')}"
+    return _ip_identity(request)
 
 
 def _ip_identity(request):
-    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    if forwarded_for:
-        return f"ip:{forwarded_for.split(',', 1)[0].strip()}"
-    return f"ip:{request.META.get('REMOTE_ADDR', 'unknown')}"
+    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR", "").split(",", 1)[0].strip()
+    address = forwarded_for or request.META.get("REMOTE_ADDR", "unknown")
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return f"ip:{address}"
+    if ip.version == 6:
+        # One connection owns a whole /64, so single addresses would make the limit pointless.
+        return f"ip:{ipaddress.ip_network((ip, 64), strict=False)}"
+    return f"ip:{ip}"
 
 
 def _identities_for_rule(request, rule):
+    if rule.scope == "auth-login":
+        # Also per account, so many addresses together cannot guess one password.
+        username = request.POST.get("username", "").strip().casefold()
+        identities = [_client_identity(request)]
+        if username:
+            identities.append(f"login-name:{username}")
+        return tuple(identities)
+
     if rule.scope != "auth-two-factor":
         return (_client_identity(request),)
 
