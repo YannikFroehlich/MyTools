@@ -739,7 +739,7 @@
                 {% get_language_info_list for LANGUAGES as languages %}
 
                 <label class="sr-only" for="header-language-select">{% translate 'Sprache' %}</label>
-                <select id="header-language-select" name="language" onchange="this.form.submit()" aria-label="{% translate 'Sprache' %}">
+                <select id="header-language-select" name="language" data-autosubmit aria-label="{% translate 'Sprache' %}">
                     {% for language in languages %}
                         <option value="{{ language.code }}"
                             {% if language.code == CURRENT_LANGUAGE %}selected{% endif %}>

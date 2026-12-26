@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import tempfile
 from datetime import timedelta
@@ -7060,3 +7061,19 @@ class RoadmapAchievementAndServerStatusTests(TestCase):
         self.assertContains(response, "Datenbank")
         self.assertContains(response, "Speicherplatz")
 
+
+class ContentSecurityPolicyTests(TestCase):
+    def test_scripts_need_our_own_origin_or_the_nonce_of_the_page(self):
+        response = self.client.get(reverse("signup"))
+        policy = response.headers["Content-Security-Policy"]
+        script_src = next(part for part in policy.split("; ") if part.startswith("script-src"))
+        nonce = re.search(r"'nonce-([^']+)'", script_src).group(1)
+
+        self.assertNotIn("unsafe-inline", script_src)
+        self.assertContains(response, f'<script nonce="{nonce}">')
+
+    def test_templates_have_no_inline_code_the_browser_would_block(self):
+        blocked = re.compile(r'<script(?![^>]*\b(?:src=|nonce=|type="application/json"))|\son[a-z]+="')
+        for template in Path(settings.BASE_DIR, "app", "templates").rglob("*.html"):
+            with self.subTest(template=template.name):
+                self.assertIsNone(blocked.search(template.read_text(encoding="utf-8")))

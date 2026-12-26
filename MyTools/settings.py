@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
+from django.utils.csp import CSP
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -161,6 +162,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'django.middleware.csp.ContentSecurityPolicyMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -171,7 +173,6 @@ MIDDLEWARE = [
     'app.middleware.RateLimitMiddleware',
     'app.middleware.LoginRequiredMiddleware',
     'app.middleware.PermissionsPolicyMiddleware',
-    'app.middleware.ContentSecurityPolicyMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -186,6 +187,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.csp',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'app.context_processors.analytics_settings',
@@ -416,26 +418,39 @@ SECURE_HSTS_PRELOAD = False
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
-# CSP starts in report-only mode because several templates still use inline scripts/styles.
-CSP_REPORT_ONLY = os.getenv("CSP_REPORT_ONLY", "True").lower() in {"1", "true", "yes", "on"}
-DEFAULT_CSP_POLICY = (
-    "default-src 'self'; "
-    "script-src 'self' 'unsafe-inline' "
-    "https://www.googletagmanager.com https://www.google-analytics.com "
-    "https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; "
-    "style-src 'self' 'unsafe-inline'; "
-    "font-src 'self' data:; "
-    "img-src 'self' data: blob: https:; "
-    "media-src 'self' data: blob:; "
-    "connect-src 'self' ws: wss: https://www.google-analytics.com https://region1.google-analytics.com "
-    "https://accounts.spotify.com https://api.spotify.com; "
-    "frame-src https://www.google.com/recaptcha/; "
-    "object-src 'none'; "
-    "base-uri 'self'; "
-    "frame-ancestors 'none'; "
-    "form-action 'self'"
-)
-if KEYCLOAK_LOGIN_ENABLED:
+# Scripts only from our own files or with the nonce of the page ({{ csp_nonce }}), so injected markup cannot
+# run code. Inline styles stay allowed, many templates use them.
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [
+        CSP.SELF,
+        CSP.NONCE,
+        "https://www.googletagmanager.com",
+        "https://www.google.com/recaptcha/",
+        "https://www.gstatic.com/recaptcha/",
+    ],
+    "style-src": [CSP.SELF, CSP.UNSAFE_INLINE],
+    "font-src": [CSP.SELF, "data:"],
+    "img-src": [CSP.SELF, "data:", "blob:", "https:"],
+    "media-src": [CSP.SELF, "data:", "blob:"],
+    "connect-src": [
+        CSP.SELF,
+        # The OBS dashboard connects to an address the user enters.
+        "ws:",
+        "wss:",
+        "https://www.googletagmanager.com",
+        "https://*.google-analytics.com",
+        "https://www.google.com/recaptcha/",
+        "https://accounts.spotify.com",
+        "https://api.spotify.com",
+        "https://dummyjson.com",
+        "https://api.mymemory.translated.net",
+        "https://nominatim.openstreetmap.org",
+    ],
+    "frame-src": ["https://www.google.com/recaptcha/"],
+    "object-src": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
     # Logout answers with a redirect to Keycloak; browsers apply form-action to that redirect too.
-    DEFAULT_CSP_POLICY += " " + "/".join(OIDC_ISSUER.split("/")[:3])
-CSP_POLICY = os.getenv("CSP_POLICY") or DEFAULT_CSP_POLICY
+    "form-action": [CSP.SELF, *(["/".join(OIDC_ISSUER.split("/")[:3])] if KEYCLOAK_LOGIN_ENABLED else [])],
+}

@@ -66,7 +66,7 @@
             gap: 0.7rem;
             margin-top: 1.45rem;
         }
-        a, button {
+        a {
             min-height: 42px;
             display: inline-flex;
             align-items: center;
@@ -82,7 +82,7 @@
             box-shadow: 0 12px 24px rgba(26, 86, 214, 0.20);
             cursor: pointer;
         }
-        button.secondary {
+        a.secondary {
             color: #1a56d6;
             background: rgba(26, 86, 214, 0.09);
             box-shadow: none;
@@ -102,7 +102,7 @@
                 box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
             }
             p { color: #a9b5c8; }
-            button.secondary {
+            a.secondary {
                 color: #dbeafe;
                 background: rgba(255, 255, 255, 0.08);
             }
@@ -116,7 +116,7 @@
         <p>{% translate 'MyTools ist als App vorbereitet, aber diese Seite braucht gerade eine Internetverbindung. Sobald du wieder online bist, kannst du normal weiterarbeiten.' %}</p>
         <div class="offline-actions">
             <a href="{% url 'home' %}">{% translate 'Erneut versuchen' %}</a>
-            <button type="button" class="secondary" onclick="window.location.reload()">{% translate 'Neu laden' %}</button>
+            <a class="secondary" href="">{% translate 'Neu laden' %}</a>
         </div>
     </main>
 </body>

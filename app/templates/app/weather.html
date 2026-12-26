@@ -17,7 +17,7 @@
                 <input type="hidden" name="city" value="{{ city }}">
                 <label class="weather-unit-toggle">
                     <i class="fa-solid fa-ruler-combined"></i>
-                    <select name="units" onchange="this.form.submit()">
+                    <select name="units" data-autosubmit>
                         <option value="metric" {% if units == "metric" %}selected{% endif %}>
                             {% translate 'Metrisch' %}
                         </option>

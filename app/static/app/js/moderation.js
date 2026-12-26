@@ -1,3 +1,10 @@
+document.addEventListener('submit', (event) => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) {
+        event.preventDefault();
+    }
+});
+
 document.addEventListener('DOMContentLoaded', () => {
     const panel = document.querySelector('[data-tool-rules-panel]');
     const form = panel?.querySelector('.moderation-tool-access-form');
