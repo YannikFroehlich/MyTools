@@ -198,25 +198,3 @@ class PermissionsPolicyMiddleware:
         response = self.get_response(request)
         response["Permissions-Policy"] = "geolocation=(self), microphone=(), camera=()"
         return response
-
-
-class ContentSecurityPolicyMiddleware:
-    """Send the configured CSP header, defaulting to report-only rollout."""
-
-    def __init__(self, get_response):
-        self.get_response = get_response
-
-    def __call__(self, request):
-        response = self.get_response(request)
-        policy = getattr(settings, "CSP_POLICY", "")
-        if not policy:
-            return response
-
-        header_name = (
-            "Content-Security-Policy-Report-Only"
-            if getattr(settings, "CSP_REPORT_ONLY", True)
-            else "Content-Security-Policy"
-        )
-        if header_name not in response:
-            response[header_name] = policy
-        return response

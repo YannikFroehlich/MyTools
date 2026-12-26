@@ -624,8 +624,6 @@ OIDC_REQUIRED_GROUP=
 OIDC_ONLY=False
 
 GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
-CSP_REPORT_ONLY=True
-CSP_POLICY=
 
 EMAIL_BACKEND_MODE=smtp
 EMAIL_HOST=smtp.example.de
@@ -646,7 +644,7 @@ Hinweise:
 - Back-Channel-Logout: Meldet sich jemand irgendwo bei Keycloak ab (z. B. im Portal), schickt Keycloak ein signiertes `logout_token` per POST an `/oidc/backchannel-logout/`; MyTools prüft es gegen die JWKS des Realms und beendet die Sitzung(en) mit der passenden Keycloak-`sid` (ohne `sid`: alle Sitzungen des Nutzers mit dieser `sub`). Dafür im Keycloak-Client „Backchannel logout URL“ = `https://deine-domain/oidc/backchannel-logout/` setzen und „Backchannel logout session required“ einschalten. Hinter Cloudflare Access (Dev-Instanz) braucht dieser Pfad eine Bypass-Regel, sonst erreicht der POST MyTools nicht.
 - `GOOGLE_ANALYTICS_ID` muss eine **GA4 Measurement ID** sein und mit `G-` beginnen.
 - `GENIUS_API_KEY` ist der im Code verwendete Genius-Schlüssel.
-- `CSP_REPORT_ONLY=True` ist der sichere Startmodus für die vorbereitete Content Security Policy.
+- Die Content Security Policy steht in `SECURE_CSP` (`MyTools/settings.py`) und ist immer aktiv. Inline-Skripte brauchen `nonce="{{ csp_nonce }}"`, Attribute wie `onclick` blockiert der Browser.
 - In Tests werden bei fehlenden reCAPTCHA-Keys automatisch Googles Test-Keys verwendet.
 - Secrets gehören nicht ins Repository.
 

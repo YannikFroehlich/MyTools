@@ -28,7 +28,7 @@
             {% get_current_language as CURRENT_LANGUAGE %}
             {% get_available_languages as LANGUAGES %}
             {% get_language_info_list for LANGUAGES as languages %}
-            <select id="auth-language-select-login" name="language" aria-label="{% translate 'Sprache auswählen' %}" onchange="this.form.submit()">
+            <select id="auth-language-select-login" name="language" aria-label="{% translate 'Sprache auswählen' %}" data-autosubmit>
                 {% for language in languages %}
                     <option value="{{ language.code }}" {% if language.code == CURRENT_LANGUAGE or language.code == CURRENT_LANGUAGE|slice:":2" %}selected{% endif %}>{{ language.name_local }}</option>
                 {% endfor %}
@@ -100,5 +100,8 @@
     </main>
 
     <footer class="yf-auth-foot yf-rise" style="--i:7"><a class="yf-link" href="https://my.yfserver.de">← {% translate 'Alle Apps' %}</a><span>MyTools · {% translate 'Teil von' %} yfserver.de</span><span><a class="yf-link" href="https://yfserver.de/impressum/">{% if CURRENT_LANGUAGE|slice:":2" == "de" %}Impressum{% else %}Legal notice{% endif %}</a> · <a class="yf-link" href="{% url 'privacy' %}">{% if CURRENT_LANGUAGE|slice:":2" == "de" %}Datenschutz{% else %}Privacy{% endif %}</a></span></footer>
+    <script nonce="{{ csp_nonce }}">
+        document.querySelector("[data-autosubmit]").addEventListener("change", (event) => event.target.form.submit());
+    </script>
 </body>
 </html>

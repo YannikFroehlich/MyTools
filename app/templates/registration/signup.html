@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{% versioned_static 'app/vendor/fonts/dm-sans.css' %}">
 
 
-    <script>
+    <script nonce="{{ csp_nonce }}">
         if (localStorage.getItem('theme') === 'dark') {
             document.documentElement.classList.add('auth-dark');
         }
@@ -27,7 +27,7 @@
         {% get_available_languages as LANGUAGES %}
         {% get_language_info_list for LANGUAGES as languages %}
 
-        <select id="auth-language-select-signup" name="language" aria-label="{% translate 'Sprache auswählen' %}" onchange="this.form.submit()">
+        <select id="auth-language-select-signup" name="language" aria-label="{% translate 'Sprache auswählen' %}" data-autosubmit>
             {% for language in languages %}
                 <option value="{{ language.code }}" {% if language.code == CURRENT_LANGUAGE or language.code == CURRENT_LANGUAGE|slice:":2" %}selected{% endif %}>
                     {{ language.name_local }}

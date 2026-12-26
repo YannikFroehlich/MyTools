@@ -107,7 +107,7 @@
 {% endblock %}
 
 {% block extra_js %}
-<script>
+<script nonce="{{ csp_nonce }}">
     document.querySelectorAll("[data-leaderboard-toggle]").forEach((button) => {
         const list = document.getElementById(button.getAttribute("aria-controls"));
         if (!list) {
