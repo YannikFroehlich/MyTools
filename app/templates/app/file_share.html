@@ -250,7 +250,7 @@
 
 {% block extra_js %}
 {{ block.super }}
-<script>
+<script nonce="{{ csp_nonce }}">
 (() => {
     const panels = document.querySelectorAll('[data-share-upload-panel]');
     if (!panels.length) {

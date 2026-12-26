@@ -189,7 +189,7 @@
     {% translate "{name} erwartet {count} Wert(e)." as calculator_expected_values %}
     {% translate "Unbekannte Funktion: {name}" as calculator_unknown_function %}
     {% translate "Unbekannte Konstante: {name}" as calculator_unknown_constant %}
-    <script>
+    <script nonce="{{ csp_nonce }}">
         window.MyToolsCalculatorI18n = {
             ready: "{{ calculator_ready|escapejs }}",
             emptyHistory: "{{ calculator_empty_history|escapejs }}",

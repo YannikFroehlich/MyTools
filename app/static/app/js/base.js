@@ -2764,3 +2764,9 @@ document.addEventListener("submit", (event) => {
     if (!("indexedDB" in window) || window.MyToolsShoppingOffline) return;
     indexedDB.deleteDatabase("mytools-shopping-v1");
 }, {capture: true});
+
+document.addEventListener("change", (event) => {
+    if (event.target.matches("[data-autosubmit]")) {
+        event.target.form.submit();
+    }
+});

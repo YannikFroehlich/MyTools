@@ -21,7 +21,7 @@
                 <label class="sr-only" for="vacation-year-select">{% translate "Jahr auswählen" %}</label>
                 <input type="hidden" name="month" value="{{ selected_month }}">
                 <span aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>
-                <select id="vacation-year-select" name="year" onchange="this.form.submit()">
+                <select id="vacation-year-select" name="year" data-autosubmit>
                     {% for year in year_options %}
                         <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}</option>
                     {% endfor %}
