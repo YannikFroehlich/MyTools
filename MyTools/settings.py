@@ -352,7 +352,9 @@ CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels.layers.InMemoryChannelLayer" if USE_LOCAL_CACHE else "channels_redis.core.RedisChannelLayer",
         "CONFIG": {} if USE_LOCAL_CACHE else {
-            "hosts": [os.getenv("REDIS_URL", "redis://redis:6379/0")],
+            # channels_redis waits 5 s for a message. redis 8 also gives up reading after 5 s by
+            # default and then closes every idle websocket, so its limit must be longer.
+            "hosts": [{"address": os.getenv("REDIS_URL", "redis://redis:6379/0"), "socket_timeout": 30}],
         },
     }
 }
