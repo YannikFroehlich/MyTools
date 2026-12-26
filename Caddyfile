@@ -1,3 +1,12 @@
+{
+    # Requests arrive through the Cloudflare Tunnel, so the TCP peer is always the Docker gateway.
+    # Only private peers may name the visitor's address; Cloudflare overwrites CF-Connecting-IP.
+    servers {
+        trusted_proxies static private_ranges
+        client_ip_headers CF-Connecting-IP
+    }
+}
+
 (mytools_static) {
     encode gzip zstd
 
@@ -60,8 +69,8 @@ http://{$DOMAIN:localhost} {
     handle {
         reverse_proxy web:8000 {
             header_up Host {host}
-            header_up X-Real-IP {remote_host}
-            header_up X-Forwarded-For {remote_host}
+            header_up X-Real-IP {client_ip}
+            header_up X-Forwarded-For {client_ip}
             header_up X-Forwarded-Proto https
             header_up X-Forwarded-Host {host}
         }
@@ -74,8 +83,8 @@ http://{$DOMAIN:localhost} {
     handle {
         reverse_proxy web:8000 {
             header_up Host {host}
-            header_up X-Real-IP {remote_host}
-            header_up X-Forwarded-For {remote_host}
+            header_up X-Real-IP {client_ip}
+            header_up X-Forwarded-For {client_ip}
             header_up X-Forwarded-Proto {scheme}
             header_up X-Forwarded-Host {host}
         }
