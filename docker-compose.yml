@@ -5,6 +5,7 @@ services:
     image: postgres:16-alpine
     container_name: mytools_db
     restart: unless-stopped
+    mem_limit: 512m
     environment:
       POSTGRES_DB: ${DB_NAME:-mytools}
       POSTGRES_USER: ${DB_USER:-postgres}
@@ -26,6 +27,7 @@ services:
     image: redis:7-alpine
     container_name: mytools_redis
     restart: unless-stopped
+    mem_limit: 256m
     volumes:
       - redis_data:/data
     healthcheck:
@@ -86,6 +88,7 @@ services:
     image: caddy:2.11-alpine
     container_name: mytools_caddy
     restart: unless-stopped
+    mem_limit: 256m
     expose:
       - "80"
     volumes:

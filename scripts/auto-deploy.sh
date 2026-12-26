@@ -60,6 +60,7 @@ python3 scripts/generate_git_changelog.py --limit 0 \
 docker compose build --pull web
 docker compose run --rm --no-deps web python manage.py check
 docker compose run --rm --no-deps web python manage.py makemigrations --check --dry-run
+docker compose run --rm --no-deps -T caddy caddy validate --config /etc/caddy/Caddyfile
 
 # The web container runs migrations on start, so dump the database right before that.
 if [[ -n "$(docker compose ps --status running --quiet db)" ]]; then
@@ -72,6 +73,12 @@ fi
 
 docker compose pull db redis caddy cloudflared
 docker compose up -d --remove-orphans --wait --wait-timeout 300
+
+# git replaces the Caddyfile, but the bind mount keeps showing the old one until a restart.
+if ! docker compose exec -T caddy cat /etc/caddy/Caddyfile | cmp -s - Caddyfile; then
+    echo "Caddyfile geändert; starte Caddy neu."
+    docker compose restart caddy
+fi
 
 trap - ERR
 printf '%s\n' "${target}" > "${SUCCESS_STATE}"
